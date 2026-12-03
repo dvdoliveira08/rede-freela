@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b40043">
+<title>Rede Freela</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap");
+:root{
+ --wine:#b40043;--wine-dark:#920036;--wine-soft:#fff0f4;--navy:#111a2e;--ink:#172033;
+ --muted:#4b5768;--text-2:#3f4b5e;--focus:#b40043;--line:#e5e8ed;--surface:#fff;--canvas:#f8fafc;--green:#047857;
+ --green-soft:#e9fbf4;--shadow:0 8px 24px rgba(19,30,51,.06);--radius:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;letter-spacing:-.08px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.navwrap{max-width:1250px;margin:auto;min-height:64px;padding:0 22px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brandmark{width:40px;height:40px;background:var(--wine);border-radius:13px;display:grid;place-items:center;color:white;box-shadow:0 4px 12px #b4004322}
+.brandmark svg{width:22px;height:22px}
+.brandname{font-weight:700;font-size:17px;letter-spacing:-.35px;line-height:1.1}.brandmeta{font-size:12px;color:var(--muted);margin-top:4px}
+.brandtag{font-size:12px;font-weight:800;letter-spacing:.35px;color:var(--wine);background:var(--wine-soft);padding:4px 7px;border-radius:5px;align-self:flex-start;margin-top:3px}
+.navlinks{display:flex;align-items:center;gap:5px;flex:1;justify-content:center}
+.navlink{border:0;background:transparent;padding:10px 11px;border-radius:10px;color:var(--text-2);font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.navlink:hover,.navlink.active{background:var(--wine-soft);color:var(--wine)}
+.navlink.locked{opacity:.72}.navlink .ico{font-size:16px}
+.navright{display:flex;align-items:center;gap:10px}
+.profile-pill{border:1px solid var(--line);background:#fbfcfd;border-radius:12px;padding:7px 11px;text-align:left;min-width:145px}
+.profile-pill small{display:block;color:var(--text-2);font-size:12px;font-weight:800;letter-spacing:.5px}.profile-pill strong{display:block;font-size:12px;margin-top:2px}
+.profile-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px}
+.btn{border:1px solid transparent;border-radius:11px;padding:11px 17px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s;white-space:nowrap}
+.btn-primary{background:var(--wine);color:white;box-shadow:0 4px 12px #b4004320}.btn-primary:hover{background:var(--wine-dark);transform:translateY(-1px)}
+.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:#202c46}
+.btn-soft{background:var(--wine-soft);color:var(--wine);border-color:#f5cbd8}.btn-light{background:#f2f5f8;color:var(--ink)}.btn-outline{background:white;border-color:var(--line);color:var(--ink)}
+.btn-green{background:var(--green);color:#fff}.btn-sm{padding:8px 12px;font-size:12px;border-radius:9px}.btn-block{width:100%}
+.mobile-menu{display:none;border:0;background:white;font-size:22px}
+main{min-height:calc(100vh - 230px)}
+.container{max-width:1250px;margin:0 auto;padding:30px 22px 60px}
+.page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}
+.page-heading h1{font-size:24px;letter-spacing:-.55px;margin:0 0 5px;font-weight:700}.page-heading p{color:var(--muted);margin:0;line-height:1.55}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--wine-soft);color:var(--wine);font-size:12px;font-weight:800;padding:7px 11px;border-radius:30px;margin-bottom:16px}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;background:var(--wine-soft);color:var(--wine)}
+.tag-green{background:var(--green-soft);color:var(--green)}.tag-gray{background:#f0f3f7;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:12px}.divider{height:1px;background:var(--line);margin:18px 0}
+.hero{padding:62px 0 55px;background:var(--surface)}
+.hero-grid{max-width:1250px;padding:0 22px;margin:auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,4vw,47px);line-height:1.16;letter-spacing:-1.45px;font-weight:700;margin:0 0 20px;max-width:720px}
+.hero h1 span{color:var(--wine)}
+.hero-copy{font-size:17px;line-height:1.65;color:var(--text-2);max-width:690px;margin:0 0 24px}
+.searchbar{display:flex;align-items:center;gap:0;background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:6px;box-shadow:0 5px 14px rgba(17,26,46,.08);max-width:650px}
+.searchbar input{border:0;outline:0;min-width:0;flex:1;padding:12px 14px}.searchbar select{border:0;border-left:1px solid var(--line);padding:12px 10px;color:var(--ink);background:white;max-width:220px}
+.hero-stats{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:25px;color:var(--text-2);font-size:12px}
+.hero-stats strong{color:var(--ink);font-size:17px;margin-right:4px}
+.hero-side{display:grid;gap:14px}
+.person-preview{padding:19px 20px;border-radius:18px;background:white;border:1px solid var(--line);box-shadow:var(--shadow)}
+.person-head{display:flex;align-items:center;gap:12px}.avatar{width:48px;height:48px;border-radius:14px;background:#f7e5eb;color:var(--wine);display:grid;place-items:center;font-weight:850;font-size:16px;flex-shrink:0;border:2px solid #f4c6d5}
+.avatar.large{width:68px;height:68px;font-size:21px;border-radius:18px}.avatar.navy{background:#e8edf6;color:#1d3157;border-color:#d6dfed}
+.person-preview p{line-height:1.55;color:var(--text-2);margin:12px 0;font-size:12px}
+.person-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+.choice-section{background:#f8fafc;padding:36px 0}
+.choice-grid{max-width:1250px;margin:auto;padding:0 22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.choice-card{padding:23px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.choice-card h3{margin:8px 0 6px;font-size:17px}.choice-card p{margin:0;color:var(--muted);line-height:1.5;font-size:12px}
+.icon-tile{width:40px;height:40px;border-radius:12px;background:var(--wine-soft);color:var(--wine);display:grid;place-items:center;font-size:19px}
+.section{padding:48px 0}.section-head{text-align:center;margin:0 auto 28px;max-width:650px}.section-head h2{font-size:25px;letter-spacing:-.45px;font-weight:700;margin:0 0 7px}.section-head p{color:var(--muted);margin:0;line-height:1.5}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.category-card{text-align:center;padding:22px 14px;min-height:185px;display:flex;flex-direction:column;align-items:center}
+.category-card h3{font-size:13px;margin:12px 0 6px}.category-card p{font-size:12px;line-height:1.45;color:var(--muted);margin:0 0 14px}
+.category-card button{margin-top:auto;background:none;border:0;color:var(--wine);font-weight:800;font-size:12px}
+.footer{background:var(--navy);color:#e8edf6;padding:38px 0 20px}
+.footer-inner{max-width:1250px;margin:auto;padding:0 22px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+.footer p{color:#aab5c8;font-size:12px;line-height:1.7}.footer h2{font-size:12px;letter-spacing:.6px;margin:3px 0 14px}.footer a,.footer button{display:block;color:#aab5c8;font-size:12px;margin:10px 0;background:none;border:0;padding:0;text-align:left}.footer a:hover,.footer button:hover{color:white}
+.footer-bottom{max-width:1250px;margin:28px auto 0;padding:17px 22px 0;border-top:1px solid #29344b;display:flex;justify-content:space-between;color:#8491a8;font-size:12px}
+.form-shell{max-width:1230px;margin:auto}.form-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.wizard{overflow:hidden}.wizard-head{padding:28px 26px 22px;background:#fff;border-bottom:1px solid var(--line);text-align:center;position:relative}
+.wizard-back{position:absolute;left:24px;top:30px;border:0;background:transparent;color:var(--text-2);font-size:20px}
+.wizard-head h2{font-size:17px;margin:8px 0 17px}.wizard-steps{display:flex;align-items:center;justify-content:center;gap:0}
+.step-dot{width:30px;height:30px;border-radius:50%;background:#edf1f6;color:var(--text-2);display:grid;place-items:center;font-weight:800;font-size:12px}
+.step-dot.done{background:var(--green);color:white}.step-dot.current{background:var(--wine);color:white;box-shadow:0 0 0 5px var(--wine-soft)}
+.step-line{height:2px;width:48px;background:#e1e5eb}.step-line.done{background:var(--green)}
+.wizard-body{padding:28px 32px 30px;background:white}
+.step-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:850;margin:0 0 4px}.step-title .pink{color:var(--wine)}
+.step-sub{font-size:12px;color:var(--muted);margin:0 0 20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:var(--ink)}
+.field input,.field select,.field textarea,.filter-input{width:100%;border:1px solid #dfe4ea;border-radius:11px;padding:12px 13px;background:#fbfcfd;outline:none;color:var(--ink);min-width:0}
+.field textarea{resize:vertical;min-height:110px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus,.filter-input:focus{border-color:#d16b8e;box-shadow:0 0 0 3px rgba(180,0,67,.28);background:white}
+.helper{font-size:12px;color:var(--text-2)}.wizard-actions{border-top:1px solid var(--line);margin-top:23px;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actions-right{display:flex;gap:10px}
+.chip-list{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #e2e6eb;background:white;color:var(--text-2);padding:9px 12px;border-radius:9px;font-size:12px}
+.chip.selected{background:var(--wine-soft);border-color:#efb7ca;color:var(--wine);font-weight:800}
+.notice{padding:16px;border:1px solid #e7eaf0;border-radius:14px;background:#fbfcfe;line-height:1.6;font-size:12px}
+.notice strong{display:block;font-size:12px;margin-bottom:5px}
+.notice.green{background:#f4fcf8;border-color:#d9f1e5}
+.registration-wrap{max-width:950px;margin:auto}
+.registration-wrap .wizard-head{text-align:center}
+.progress-label{font-size:12px;font-weight:850;letter-spacing:.5px;color:var(--wine);background:var(--wine-soft);padding:5px 9px;border-radius:6px;display:inline-block}
+.results-layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;align-items:start}
+.filter-panel{padding:20px;position:sticky;top:85px}
+.filter-panel h3{margin:0 0 17px;font-size:15px}.filter-group{margin:18px 0}.filter-group label{display:block;font-weight:800;font-size:12px;margin-bottom:9px}
+.radio-list{display:grid;gap:10px;color:var(--text-2);font-size:12px}.radio-list label{font-weight:500;display:flex;gap:8px;align-items:center;margin:0}
+.result-list{display:grid;gap:14px}
+.freelancer-card{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px}
+.freelancer-main{min-width:0}.freelancer-title{display:flex;align-items:center;gap:12px}
+.freelancer-title h3{margin:0 0 4px;font-size:16px}.freelancer-title .role{color:var(--wine);font-weight:750;font-size:12px}
+.workplace{background:#f7f9fb;padding:9px 11px;border-radius:8px;margin:13px 0;font-size:12px;color:var(--text-2)}
+.freelancer-card p{font-size:12px;color:var(--text-2);line-height:1.55;margin:8px 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pills span{background:var(--wine-soft);color:#8f1742;border-radius:6px;padding:5px 8px;font-size:12px}
+.freelancer-side{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.metric-list{display:grid;gap:8px;font-size:12px;color:var(--text-2)}.metric-list strong{color:var(--ink);float:right}
+.profile-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.profile-hero{padding:26px 28px}.profile-top{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.profile-top h1{margin:0 0 5px;font-size:18px}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{border:0;background:none;padding:13px 17px;color:var(--text-2);font-weight:800;font-size:12px;border-bottom:2px solid transparent}
+.tab.active{color:var(--wine);border-bottom-color:var(--wine)}
+.profile-content{padding:20px 24px}.history-item{border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0;background:#fcfdfe}
+.sidebar-stack{display:grid;gap:16px}.sidebar-card{padding:20px}.sidebar-card h3{font-size:13px;margin:0 0 15px}
+.price-box{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.price-box strong{font-size:20px;color:var(--wine)}
+.job-card{padding:19px 20px;display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:18px}
+.job-card h3{font-size:14px;margin:8px 0}.job-card p{font-size:12px;color:var(--text-2);line-height:1.55;margin:7px 0}
+.job-side{border-left:1px solid var(--line);padding-left:18px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.job-side strong{font-size:17px;color:var(--wine)}
+.tabs-row{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab-link{border:0;background:none;padding:12px 4px;color:var(--text-2);font-weight:800;border-bottom:2px solid transparent}
+.tab-link.active{color:var(--wine);border-color:var(--wine)}
+.chat-layout{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:580px;overflow:hidden}
+.chat-list{border-right:1px solid var(--line);padding:20px}
+.chat-person{display:flex;gap:11px;align-items:center;padding:13px 10px;border:1px solid transparent;border-radius:12px;cursor:pointer;margin:8px 0}
+.chat-person.active,.chat-person:hover{border-color:#f1c8d7;background:#fffafb}
+.chat-person strong{display:block;font-size:12px}.chat-person small{color:var(--muted);font-size:12px}
+.chat-window{display:flex;flex-direction:column;min-width:0}
+.chat-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.chat-messages{padding:20px;flex:1;display:flex;flex-direction:column;gap:12px;min-height:350px;background:#fbfcfe}
+.bubble{max-width:75%;padding:12px 14px;border-radius:14px;background:white;border:1px solid var(--line);font-size:12px;line-height:1.5}
+.bubble.mine{align-self:flex-end;background:var(--wine);border-color:var(--wine);color:white;border-bottom-right-radius:4px}
+.bubble.theirs{align-self:flex-start;border-bottom-left-radius:4px}
+.bubble time{display:block;font-size:12px;margin-top:6px;font-weight:600;color:var(--text-2)}
+.bubble.mine time{color:rgba(255,255,255,.92)}
+.chat-compose{padding:14px;border-top:1px solid var(--line);display:flex;gap:10px}
+.chat-compose input{flex:1;border:0;background:#f2f5f8;border-radius:10px;padding:13px;outline:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,19,34,.52);z-index:60;display:grid;place-items:center;padding:20px}
+.modal{width:min(520px,100%);background:white;border-radius:20px;box-shadow:0 25px 80px #0003;padding:26px;max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 6px;font-size:21px}.modal p{margin:0 0 20px;color:var(--muted);font-size:12px;line-height:1.5}
+.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.close{border:0;background:#f2f5f8;border-radius:9px;width:32px;height:32px;font-size:18px;color:var(--text-2)}
+.role-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role-option{border:1px solid var(--line);background:white;border-radius:14px;padding:18px;text-align:left}
+.role-option:hover{border-color:#d46b8e;background:#fff9fb}
+.role-option strong{display:block;margin:9px 0 4px}.role-option span{font-size:12px;color:var(--muted);line-height:1.4}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:white;padding:14px 18px;border-radius:12px;z-index:90;box-shadow:var(--shadow);font-size:12px;max-width:340px}
+.empty{text-align:center;padding:45px 20px;color:var(--muted)}
+.empty .big{font-size:34px;margin-bottom:12px}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:#cf0b51;display:inline-block}
+.auth-note{padding:11px 13px;border-radius:10px;background:#f7f9fb;color:var(--text-2);font-size:12px;line-height:1.5;margin-top:14px}
+
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:19px;line-height:1;transition:.18s}
+.theme-toggle:hover{border-color:var(--wine);color:var(--wine);transform:translateY(-1px)}
+.map-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.map-card-head{padding:17px 19px 13px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.map-card-head h3{font-size:15px;font-weight:700;margin:0 0 4px}
+.map-card-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+.map-image-wrap{height:330px;background:#f4f1df;overflow:hidden;position:relative}
+.map-image-wrap iframe{width:100%;height:100%;display:block;border:0;background:#f4f1df}
+.map-card-foot{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.map-card-foot span{font-size:12px;color:var(--muted)}
+.map-card-foot a{font-size:12px;font-weight:700;color:var(--wine);white-space:nowrap}
+.hero-stats{gap:17px}
+.hero-benefit{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+.hero-benefit b{color:var(--green);font-size:13px}
+body[data-theme="dark"]{
+ --wine:#ed7fa3;--wine-dark:#f29ab7;--wine-soft:#3a202d;--navy:#090f1c;--ink:#edf1f7;
+ --muted:#b4bfce;--text-2:#cdd5e1;--focus:#ff9cba;--line:#2b3547;--surface:#151e2d;--canvas:#0d1523;--green:#54d6a9;
+ --green-soft:#15382f;--shadow:0 8px 24px rgba(0,0,0,.24);
+ color-scheme:dark;
+}
+body[data-theme="dark"] .topbar{background:rgba(13,21,35,.96)}
+body[data-theme="dark"] .hero,
+body[data-theme="dark"] .person-preview,
+body[data-theme="dark"] .profile-pill,
+body[data-theme="dark"] .searchbar,
+body[data-theme="dark"] .wizard-head,
+body[data-theme="dark"] .wizard-body,
+body[data-theme="dark"] .modal,
+body[data-theme="dark"] .role-option,
+body[data-theme="dark"] .history-item,
+body[data-theme="dark"] .price-box,
+body[data-theme="dark"] .map-card{background:var(--surface);color:var(--ink)}
+body[data-theme="dark"] .choice-section,
+body[data-theme="dark"] .chat-messages{background:#101a2a}
+body[data-theme="dark"] .navlink{color:#c1cada}
+body[data-theme="dark"] .hero-copy{color:#b5bfce}
+body[data-theme="dark"] .navlink:hover,body[data-theme="dark"] .navlink.active{background:var(--wine-soft);color:var(--wine)}
+body[data-theme="dark"] .profile-pill,
+body[data-theme="dark"] .field input,
+body[data-theme="dark"] .field select,
+body[data-theme="dark"] .field textarea,
+body[data-theme="dark"] .filter-input,
+body[data-theme="dark"] .chat-compose input{background:#101a2a;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .searchbar input,
+body[data-theme="dark"] .searchbar select{background:transparent;color:var(--ink)}
+body[data-theme="dark"] .searchbar select{border-color:var(--line)}
+body[data-theme="dark"] .notice{background:#1b2739;border-color:var(--line);color:#c7d0dd}
+body[data-theme="dark"] .notice.green{background:#142d2a;border-color:#245448}
+body[data-theme="dark"] .wizard-head,
+body[data-theme="dark"] .wizard-body{border-color:var(--line)}
+body[data-theme="dark"] .bubble.theirs{background:#1b2739;border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .chat-compose{border-color:var(--line)}
+body[data-theme="dark"] .modal-backdrop{background:rgba(0,0,0,.7)}
+body[data-theme="dark"] .btn-light,
+body[data-theme="dark"] .btn-outline{background:#202b3d;border-color:#344156;color:#e8edf5}
+body[data-theme="dark"] .chip{background:#1b2739;border-color:#344156;color:#c8d1de}
+body[data-theme="dark"] .chip.selected{background:var(--wine-soft);border-color:#754057;color:#ff9cba}
+body[data-theme="dark"] .map-image-wrap{background:#e9e3c8}
+body[data-theme="dark"] .footer{background:#080e19}
+
+@media(max-width:1100px){.brand{min-width:auto}.brandtag{display:none}.navwrap{gap:10px}.navlinks{gap:0}.navlink{padding:9px 7px;font-size:12px}.navright .profile-pill{min-width:115px}.category-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:850px){.navwrap{flex-wrap:wrap;padding:10px 16px}.mobile-menu{display:block;margin-left:auto}.navlinks{display:none;order:3;width:100%;flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlink{justify-content:flex-start}.navright{margin-left:auto}.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding:42px 0}.hero-side{grid-template-columns:1fr 1fr}.results-layout,.profile-grid{grid-template-columns:1fr}.filter-panel{position:static}.freelancer-card,.job-card{grid-template-columns:1fr}.freelancer-side,.job-side{border-left:0;border-top:1px solid var(--line);padding:14px 0 0;text-align:left}.footer-inner{grid-template-columns:1fr 1fr}.chat-layout{grid-template-columns:240px 1fr}}
+@media(max-width:600px){.navright .profile-pill{display:none}.navright .btn{padding:9px 11px;font-size:12px}.brandname{font-size:15px}.container{padding:24px 14px 40px}.hero-grid,.choice-grid{padding:0 15px}.hero h1{font-size:34px}.hero-copy{font-size:14px}.searchbar{flex-wrap:wrap}.searchbar input{flex-basis:100%}.searchbar select{flex:1;border-left:0;border-top:1px solid var(--line)}.hero-side{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr}.choice-card{align-items:flex-start;flex-direction:column}.category-grid{grid-template-columns:repeat(2,1fr)}.form-grid,.form-grid.three{grid-template-columns:1fr}.wizard-body{padding:22px 17px}.wizard-head{padding:25px 15px 20px}.wizard-back{left:12px;top:25px}.form-top{align-items:flex-start;flex-direction:column}.profile-stats{grid-template-columns:1fr 1fr}.footer-inner{grid-template-columns:1fr 1fr;gap:20px}.footer-bottom{gap:12px;flex-direction:column}.chat-layout{grid-template-columns:1fr}.chat-list{border-right:0;border-bottom:1px solid var(--line);max-height:200px;overflow:auto}.chat-messages{min-height:280px}.role-choice{grid-template-columns:1fr}.page-heading{flex-direction:column}.actions-right{flex-wrap:wrap;justify-content:flex-end}.wizard-actions{align-items:flex-end}.tabs-row{overflow:auto}.tab-link{white-space:nowrap}}
+
+/* ===== Acessibilidade (v5) ===== */
+body[data-theme="dark"] .bubble.mine time{color:#1a0710}
+.tag{gap:5px}.profile-pill strong{white-space:nowrap}.navwrap{gap:16px}
+@media(max-width:1300px) and (min-width:851px){.navlink{padding:9px 8px}.navlinks{gap:2px}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip-link:focus{top:10px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus)!important;outline-offset:2px}
+.searchbar:focus-within{box-shadow:0 0 0 3px rgba(180,0,67,.28)}
+main:focus,h1:focus{outline:none}
+.chat-person{width:100%;background:transparent;text-align:left;font:inherit;color:inherit}
+.filter-group .group-label{display:block;font-weight:800;font-size:12px;margin-bottom:9px}
+.profile-content h3{font-size:14px;margin:18px 0 8px}
+.pills span.pill-alt{background:#f0f3f7;color:var(--text-2)}
+.required-note{font-size:12px;color:var(--text-2);margin:18px 0 0}
+[aria-invalid="true"]{border-color:#c2183f!important;box-shadow:0 0 0 3px rgba(194,24,63,.2)!important}
+body[data-theme="dark"] .btn-primary,body[data-theme="dark"] .btn-green,body[data-theme="dark"] .bubble.mine,body[data-theme="dark"] .step-dot.current,body[data-theme="dark"] .step-dot.done,body[data-theme="dark"] .brandmark{color:#1a0710}
+body[data-theme="dark"] .workplace{background:#1b2739}
+body[data-theme="dark"] .tag-gray,body[data-theme="dark"] .pills span.pill-alt{background:#243044;color:var(--text-2)}
+body[data-theme="dark"] .pills span{color:#ffb3cb}
+body[data-theme="dark"] .step-dot{background:#243044}
+body[data-theme="dark"] .step-dot.current{background:var(--wine)}
+body[data-theme="dark"] .step-dot.done{background:var(--green)}
+body[data-theme="dark"] .auth-note{background:#1b2739}
+body[data-theme="dark"] .step-line{background:#344156}
+body[data-theme="dark"] .close{background:#243044}
+body[data-theme="dark"] .avatar{background:#3a202d;border-color:#6a3550}
+body[data-theme="dark"] .chat-person.active,body[data-theme="dark"] .chat-person:hover{background:#1f2a3d;border-color:#754057}
+body[data-theme="dark"] .role-option:hover{background:#1f2a3d}
+body[data-theme="dark"] .btn-soft{border-color:#5a3044}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.btn-primary:hover,.theme-toggle:hover{transform:none}}
+
+/* ===== Acabamento visual: tipografia e espaçamento (v5) ===== */
+body{line-height:1.5}
+h1,h2,h3,h4{line-height:1.25}
+.btn,.tag,.navlink,.chip,.tab,.tab-link,.step-dot,.eyebrow{line-height:1.2}
+::placeholder{color:#5f6b7a;opacity:1}
+body[data-theme="dark"] ::placeholder{color:#9aa6b8}
+/* textos de apoio: 13px */
+.small,.hero-benefit,.map-card-head p,.map-card-foot span,.choice-card p,.category-card p,.freelancer-card p,.job-card p,.metric-list,.workplace,.person-preview p,.notice,.auth-note,.modal p,.chat-person small,.bubble,.price-box .small,.footer p,.footer a,.footer button{font-size:13px}
+/* página */
+.container{padding:40px 22px 72px}
+.page-heading{margin-bottom:32px}
+.page-heading h1{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+/* hero */
+.hero{padding:72px 0 68px}
+.eyebrow{margin-bottom:20px}
+.hero h1{margin-bottom:22px}
+.hero-copy{margin-bottom:28px}
+.hero-stats{margin-top:22px;gap:10px 24px}
+.map-card-head{padding:20px 22px 16px}
+.map-card-head h3{margin-bottom:6px}
+.map-card-foot{padding:14px 22px}
+/* escolha de perfil */
+.choice-section{padding:52px 0}
+.choice-grid{gap:24px}
+.choice-card{padding:28px 30px;gap:28px}
+.choice-card h3{margin:16px 0 8px}
+.choice-card p{line-height:1.6}
+/* categorias */
+.section{padding:64px 0 72px}
+.section-head{margin-bottom:36px}
+.section-head h2{margin-bottom:10px}
+.category-grid{gap:20px}
+.category-card{padding:28px 18px 24px}
+.category-card h3{margin:16px 0 8px}
+.category-card p{line-height:1.55;margin-bottom:18px}
+/* listas de freelancers e vagas */
+.results-layout{gap:28px}
+.result-list{gap:18px}
+.filter-panel{padding:24px}
+.filter-panel h3{margin-bottom:8px}
+.filter-group{margin:22px 0}
+.radio-list{gap:12px}
+.freelancer-card{padding:24px 26px;gap:26px}
+.freelancer-card p{margin:14px 0 16px;line-height:1.6}
+.workplace{margin:16px 0 0;padding:11px 14px}
+.pills{gap:8px}
+.pills span{padding:6px 10px}
+.metric-list{gap:12px}
+.freelancer-side{padding-left:26px}
+.job-card{padding:24px 26px;gap:26px}
+.job-card h3{margin:14px 0 8px;font-size:15px}
+.job-card p{line-height:1.6;margin:8px 0}
+.job-side{padding-left:26px;gap:10px}
+.job-side .tag{align-self:center}
+.wizard-body .field[style*="margin-top:14px"]{margin-top:24px!important}
+.tabs-row{margin-bottom:24px;gap:28px}
+/* perfil */
+.profile-grid{gap:28px}
+.profile-hero{padding:30px 32px}
+.profile-stats{gap:20px;margin-top:26px;padding-top:22px}
+.stat > span{display:block;margin-top:4px}
+.profile-content{padding:8px 30px 30px}
+.profile-content h3{margin:28px 0 12px}
+.profile-content > h3:first-child{margin-top:10px}
+.history-item{padding:16px 18px;margin:10px 0}
+.sidebar-stack{gap:20px}
+.sidebar-card{padding:24px}
+.sidebar-card h3{margin-bottom:18px}
+.price-box{padding:16px 18px;margin:12px 0}
+.price-box > div{margin-top:6px}
+/* formulários */
+.form-grid{gap:20px}
+.field{gap:8px}
+.wizard-head{padding:30px 28px 26px}
+.wizard-body{padding:34px 38px}
+.step-title{margin-bottom:6px}
+.step-sub{margin-bottom:26px}
+.notice{padding:18px 20px}
+.notice strong{margin-bottom:10px}
+.chip-list{gap:10px}
+.wizard-actions{margin-top:28px;padding-top:22px}
+/* modal */
+.modal{padding:30px}
+.modal h2{margin-bottom:8px}
+.modal p{margin-bottom:24px}
+.role-choice{gap:14px}
+.role-option{padding:18px 20px}
+.role-option > span{display:block}
+.role-option strong{margin:0 0 6px}
+.role-option > span + span{margin-top:2px}
+/* mensagens */
+.chat-list{padding:24px}
+.chat-messages{padding:24px;gap:14px}
+.bubble{padding:14px 16px;line-height:1.55}
+/* rodapé */
+.footer{padding:52px 0 26px}
+.footer .brand > span:last-child{display:flex;flex-direction:column;gap:2px}
+.footer .brandmeta{margin-top:0;font-size:12px}
+.footer-inner > div:first-child p{margin:16px 0 18px}
+.footer h2{margin:4px 0 16px}
+.footer-bottom{margin-top:36px;padding-top:20px}
+@media(max-width:600px){.container{padding:28px 16px 48px}.hero{padding:44px 0}.choice-card,.freelancer-card,.job-card,.profile-hero{padding:22px}.wizard-body{padding:24px 18px}.profile-content{padding:4px 20px 22px}.freelancer-side,.job-side{padding-left:0}}
+
+/* ===== Seletores e barra de busca (v5) ===== */
+select{-webkit-appearance:none;appearance:none;cursor:pointer}
+.field select,select.filter-input,.searchbar select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237a8597' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px!important;padding-right:42px!important}
+.searchbar{gap:6px;padding:6px 6px 6px 8px;border-radius:16px;transition:box-shadow .15s,border-color .15s}
+.searchbar:focus-within{border-color:#d16b8e;box-shadow:0 0 0 4px rgba(180,0,67,.14),0 5px 14px rgba(17,26,46,.08)}
+.searchbar input,.searchbar select{border-radius:10px;transition:background-color .15s}
+.searchbar select{border:0!important;min-width:170px;padding:12px 14px;font-weight:600;color:var(--ink)}
+.searchbar .sep{width:1px;align-self:stretch;margin:8px 0;background:var(--line)}
+.searchbar input:focus-visible,.searchbar select:focus-visible{outline:none!important;background-color:var(--wine-soft)}
+.searchbar .btn{border-radius:11px;padding:12px 22px}
+body[data-theme="dark"] .searchbar:focus-within{border-color:var(--wine);box-shadow:0 0 0 4px rgba(237,127,163,.18)}
+body[data-theme="dark"] .searchbar input:focus-visible,body[data-theme="dark"] .searchbar select:focus-visible{background-color:var(--wine-soft)!important}
+body[data-theme="dark"] select option{background:#151e2d;color:#edf1f7}
+@media(max-width:600px){.searchbar .sep{display:none}.searchbar select{min-width:0}}
+
+/* foco único e arredondado nos campos */
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,.filter-input:focus-visible,.chat-compose input:focus-visible{outline:none!important;border-color:var(--wine)!important;box-shadow:0 0 0 3px rgba(180,0,67,.22)!important}
+body[data-theme="dark"] .field input:focus-visible,body[data-theme="dark"] .field select:focus-visible,body[data-theme="dark"] .field textarea:focus-visible,body[data-theme="dark"] .filter-input:focus-visible,body[data-theme="dark"] .chat-compose input:focus-visible{box-shadow:0 0 0 3px rgba(237,127,163,.28)!important}
+.chat-compose input{border:1px solid transparent}
+
+/* =========================================================
+   Componentes da revisão completa (v5)
+   ========================================================= */
+:root{--subtle:#f4f6f9;--star:#b7791f;--amber-bg:#fff4dc;--amber:#7a4b00}
+body[data-theme="dark"]{--subtle:#1b2739;--star:#f5c26b;--amber-bg:#3a2e14;--amber:#f5c26b}
+/* ícones */
+.i{width:18px;height:18px;flex-shrink:0;display:inline-block;vertical-align:middle}
+.i-sm{width:15px;height:15px}
+.btn .i{width:17px;height:17px}
+.btn-sm .i{width:15px;height:15px}
+.mobile-menu{background:transparent;color:var(--ink);width:40px;height:40px;border-radius:10px;place-items:center}
+.mobile-menu .i{width:22px;height:22px}
+.theme-toggle .i{width:18px;height:18px}
+.close{display:grid;place-items:center;color:var(--text-2)}
+.close .i{width:18px;height:18px}
+.icon-tile .i{width:20px;height:20px}
+.navlink .i{width:17px;height:17px}
+.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
+.btn[disabled]{cursor:default;background:var(--subtle);color:var(--text-2);border-color:var(--line);box-shadow:none;transform:none}
+.link-btn{border:0;background:none;color:var(--wine);font-weight:700;font-size:13px;padding:4px 0;cursor:pointer}
+.link-btn:hover{text-decoration:underline}
+/* cabeçalho */
+.nav-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--wine);color:#fff;font-size:12px;font-weight:800;line-height:1}
+body[data-theme="dark"] .nav-badge{color:#1a0710}
+.user-chip{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.user-chip .avatar{width:32px;height:32px;border-radius:9px;font-size:12px;border-width:1px}
+.user-chip strong{display:block;font-size:13px;line-height:1.25}
+.user-chip small{display:block;font-size:12px;color:var(--muted);line-height:1.25}
+/* cabeçalho de página */
+.container.narrow{max-width:980px}
+.container.flush{padding-top:0;padding-bottom:0}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.kicker-sm{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+.page-head h1{font-size:30px;letter-spacing:-.7px;margin:0 0 8px;font-weight:700;line-height:1.2}
+.page-head p{margin:0;color:var(--text-2);max-width:680px;line-height:1.6;font-size:15px}
+.back-link{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--text-2);font-weight:700;font-size:14px;padding:4px 0;margin-bottom:18px;cursor:pointer}
+.back-link:hover{color:var(--wine)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.2}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge-green{background:var(--green-soft);color:var(--green)}
+.badge-gray{background:var(--subtle);color:var(--text-2)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}
+/* início */
+.eyebrow .i{width:15px;height:15px}
+.hero h1{margin-top:4px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{list-style:none;padding:0}
+.hero-benefit .i{width:16px;height:16px;color:var(--green)}
+.map-card-head h2{font-size:15px;font-weight:700;margin:0 0 6px}
+.map-card-foot a{display:inline-flex;align-items:center;gap:4px}
+.choice-card h2{margin:16px 0 8px;font-size:17px;line-height:1.3}
+.choice-grid.one{grid-template-columns:1fr}
+.welcome{padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.welcome h2{margin:0 0 6px;font-size:20px}
+.welcome p{margin:0;color:var(--text-2);font-size:15px;line-height:1.6}
+.welcome strong{color:var(--ink)}
+.section-alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head p{font-size:15px;line-height:1.6}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:none}
+.step{padding:28px}
+.step-num{width:38px;height:38px;border-radius:11px;background:var(--wine-soft);color:var(--wine);display:grid;place-items:center;font-weight:800;font-size:15px}
+.step h3{margin:18px 0 8px;font-size:16px}
+.step p{margin:0;color:var(--text-2);line-height:1.6;font-size:14px}
+.cat-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{width:100%;height:100%;padding:22px;display:flex;gap:16px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);cursor:pointer;transition:border-color .15s,transform .15s,box-shadow .15s}
+.cat:hover{border-color:#e3a3ba;transform:translateY(-2px);box-shadow:0 12px 28px rgba(19,30,51,.08)}
+body[data-theme="dark"] .cat:hover{border-color:#754057}
+.cat .icon-tile{flex-shrink:0}
+.cat-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cat-title{font-weight:700;font-size:15px}
+.cat-desc{color:var(--text-2);font-size:13px;line-height:1.5}
+.cat-count{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;font-weight:700;color:var(--wine)}
+/* busca */
+.filter-panel{align-self:start}
+.filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.filter-head h2{font-size:16px;margin:0}
+.search-input{position:relative}
+.search-input input{padding-right:48px}
+.search-input button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;border:0;background:var(--wine-soft);color:var(--wine);display:grid;place-items:center;cursor:pointer}
+.search-input button:hover{background:var(--wine);color:#fff}
+body[data-theme="dark"] .search-input button:hover{color:#1a0710}
+.check-row{display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
+.check-row input{width:18px;height:18px;accent-color:var(--wine)}
+.radio-list input{width:17px;height:17px;accent-color:var(--wine)}
+.radio-list label{font-size:14px}
+.results-head{margin:0 0 14px;color:var(--text-2);font-size:14px}
+.results-head strong{color:var(--ink)}
+.result-list{display:grid;gap:18px}
+/* card de freelancer */
+.fl-card{padding:24px 26px}
+.fl-head{display:flex;align-items:center;gap:14px}
+.fl-id{flex:1;min-width:0}
+.fl-name{font-size:17px;margin:0 0 3px;font-weight:700;line-height:1.3}
+.fl-role{margin:0;color:var(--wine);font-weight:700;font-size:13px}
+.meta{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--text-2);font-size:13px}
+.meta li{display:inline-flex;align-items:center;gap:6px}
+.meta .i{width:16px;height:16px;color:var(--muted)}
+.meta strong{color:var(--ink)}
+.star,.star .i{color:var(--star)!important}
+.fl-bio{margin:14px 0 16px;color:var(--text-2);line-height:1.6;font-size:14px}
+.fl-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.price span,.range-label{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.price strong{font-size:20px;color:var(--ink)}
+/* vagas */
+.job{padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:26px}
+.job h2{font-size:17px;margin:14px 0 6px;line-height:1.35}
+.job .est{display:flex;align-items:center;gap:6px;color:var(--text-2);font-size:14px;margin:0}
+.job .est .i{color:var(--muted)}
+.job .desc{color:var(--text-2);line-height:1.6;margin:12px 0 0;font-size:14px}
+.job-aside{border-left:1px solid var(--line);padding-left:26px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.job-aside .range{font-size:19px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.filter-chip{display:inline-flex;align-items:center;gap:8px;align-self:start;justify-self:start;padding:6px 6px 6px 14px;border-radius:999px;background:var(--wine-soft);color:var(--wine);font-size:13px}
+.filter-chip button{width:26px;height:26px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+.filter-chip button:hover{background:rgba(180,0,67,.12)}
+/* propostas */
+.proposal{padding:22px 26px}
+.proposal-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.proposal-top .who{flex:1;min-width:200px}
+.proposal-top h2{font-size:16px;margin:0 0 2px;line-height:1.35}
+.proposal-job{margin:16px 0 0;font-size:14px;color:var(--text-2)}
+.proposal-job strong{color:var(--ink)}
+.proposal-body{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:var(--subtle);color:var(--ink);font-size:14px;line-height:1.6}
+.proposal-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
+.proposal-foot .info{font-size:13px;color:var(--text-2)}
+.proposal-foot .info strong{color:var(--ink)}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 28px}
+.stat-card{padding:20px 22px;margin:0}
+.stat-card dt{font-size:13px;color:var(--text-2);font-weight:600}
+.stat-card dd{margin:4px 0 0;font-size:26px;font-weight:700;color:var(--ink)}
+/* perfil */
+.profile-main{display:grid;gap:22px;align-content:start;min-width:0}
+.profile-top{align-items:flex-start}
+.p-id{flex:1;min-width:220px}
+.p-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.profile-top h1{font-size:24px!important;margin:0!important;letter-spacing:-.4px}
+.p-id .fl-role{margin-top:4px;font-size:14px}
+.p-loc{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--text-2);font-size:14px}
+.p-loc .i{color:var(--muted)}
+.own-note{display:flex;gap:10px;align-items:center;margin:20px 0 0;padding:12px 14px;border-radius:12px;background:var(--subtle);color:var(--text-2);font-size:13px}
+.profile-stats{margin:24px 0 0}
+.profile-stats .stat{margin:0}
+.profile-stats dt{font-size:13px;color:var(--text-2)}
+.profile-stats dd{margin:4px 0 0;font-size:20px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.profile-stats dd small{font-size:13px;color:var(--muted);font-weight:600}
+.profile-stats dd .i{width:18px;height:18px}
+.profile-body{overflow:hidden}
+.profile-content{padding:8px 30px 30px}
+.profile-content h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2);margin:26px 0 12px}
+.profile-content > section:first-child h3,.profile-content > .review:first-child{margin-top:18px}
+.lead{margin:0;font-size:15px;line-height:1.7;color:var(--ink)}
+.history-item{display:grid;gap:2px}
+.h-role{color:var(--wine);font-size:14px}
+.h-period{color:var(--muted);font-size:13px}
+.review{padding:20px 0;border-bottom:1px solid var(--line)}
+.review:last-child{border-bottom:0;padding-bottom:4px}
+.review-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review-head strong{display:block;font-size:15px}
+.review-head small{display:block;color:var(--muted);font-size:13px}
+.review-meta{text-align:right}
+.stars{display:inline-flex;gap:2px;color:var(--star)}
+.stars .i{width:15px;height:15px}
+.review p{margin:10px 0 0;color:var(--text-2);line-height:1.6;font-size:14px}
+.side-title{font-size:15px;margin:0 0 16px}
+.price-box strong{display:block;margin-top:4px}
+.info-list{list-style:none;margin:16px 0 20px;padding:0;display:grid;gap:14px}
+.info-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5}
+.info-list .i{color:var(--muted);margin-top:2px}
+.info-list small{display:block;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.mini-job{display:grid;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
+.mini-job:first-of-type{border-top:0;padding-top:0}
+.mini-job .tag{justify-self:start}
+.mini-job strong{font-size:14px;line-height:1.4}
+.mini-meta{font-size:13px;color:var(--text-2);margin-bottom:6px}
+/* formulários */
+.form-card{padding:30px 34px}
+.form-section{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2);margin:0 0 18px}
+.form-grid + .form-section{margin-top:32px;padding-top:26px;border-top:1px solid var(--line)}
+.spaced{margin-top:22px}
+.label-note{font-weight:500;color:var(--muted)}
+fieldset.notice{margin:0;padding:18px 20px 20px;border:1px solid var(--line)}
+fieldset.notice legend{padding:0 6px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink)}
+.notice strong{display:flex;align-items:center;gap:8px}
+.notice p{margin:0 0 14px;line-height:1.6}
+.notice .check-row{margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.chip .i{width:14px;height:14px}
+.summary{display:grid;grid-template-columns:200px 1fr;gap:12px 20px;margin:0 0 24px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.summary dt{color:var(--muted);font-weight:700}
+.summary dd{margin:0;color:var(--ink)}
+.wizard-head{padding:26px 28px 24px}
+.wizard-back{top:24px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center}
+.wizard-back:hover{background:var(--subtle)}
+.wizard-steps{list-style:none;padding:0;margin:0 auto;display:flex;justify-content:center;gap:0;max-width:640px}
+.wizard-steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;text-align:center}
+.wizard-steps li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}
+.wizard-steps li:first-child::before{display:none}
+.wizard-steps li.done::before,.wizard-steps li.current::before{background:var(--green)}
+.wizard-steps .step-dot{position:relative;z-index:1}
+.wizard-steps li.done .step-dot{background:var(--green);color:#fff}
+.wizard-steps li.current .step-dot{background:var(--wine);color:#fff;box-shadow:0 0 0 5px var(--wine-soft)}
+body[data-theme="dark"] .wizard-steps li.done .step-dot,body[data-theme="dark"] .wizard-steps li.current .step-dot{color:#1a0710}
+.step-name{font-size:12px;font-weight:700;color:var(--muted);line-height:1.3;padding:0 4px}
+.wizard-steps li.current .step-name{color:var(--ink)}
+.step-title{font-size:18px!important;margin:0 0 22px!important}
+/* mensagens */
+.chat-list .side-title{margin-bottom:10px}
+.cp-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cp-text strong{font-size:14px!important}
+.cp-text small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.chat-person .avatar{width:40px;height:40px;border-radius:11px;font-size:13px}
+.cp-empty{margin:16px 0}
+.chat-tip{display:flex;gap:8px;align-items:flex-start;margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2);line-height:1.5}
+.chat-tip .i{color:var(--green);margin-top:2px}
+.chat-head .avatar{width:42px;height:42px;border-radius:12px;font-size:14px}
+.chat-head > div{flex:1;min-width:0}
+.chat-title{font-size:16px;margin:0}
+.chat-sub{margin:2px 0 0;font-size:13px;color:var(--text-2)}
+.chat-start{margin:auto;text-align:center}
+.chat-empty{margin:auto}
+.chat-compose .btn{width:48px;padding:0}
+/* estados vazios */
+.empty{display:flex;flex-direction:column;align-items:center;gap:6px}
+.empty strong{font-size:16px;color:var(--ink)}
+.empty p{margin:0 0 12px;max-width:420px;line-height:1.6;color:var(--text-2)}
+.empty-icon{width:52px;height:52px;border-radius:16px;background:var(--wine-soft);color:var(--wine);display:grid;place-items:center;margin-bottom:8px}
+.empty-icon .i{width:24px;height:24px}
+.empty.compact{padding:28px 10px 12px}
+/* modais */
+.modal-lg{width:min(720px,100%)}
+.modal-head{margin-bottom:4px}
+.modal-head p{margin:0 0 22px!important}
+.modal .divider{margin:24px 0 18px}
+.modal-label{font-size:13px;font-weight:700;margin:0 0 12px!important;color:var(--ink)}
+.modal-foot{text-align:center;font-size:14px;margin:18px 0 0!important;color:var(--text-2)}
+.modal-meta{margin:-6px 0 20px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;flex-wrap:wrap}
+.role-option{display:flex;flex-direction:column;gap:4px;align-items:flex-start;cursor:pointer}
+.role-option .icon-tile{display:grid;place-items:center;width:44px;height:44px;color:var(--wine);margin-bottom:10px}
+.role-option .icon-tile .i{width:22px;height:22px}
+.role-option .ro-title{color:var(--ink)}
+.role-option .ro-meta{color:var(--muted)}
+.role-option > span:not(.icon-tile):not(.ro-title):not(.ro-meta){font-size:13px;color:var(--text-2);line-height:1.5}
+.role-option{padding:20px 22px;transition:border-color .15s,background-color .15s}
+.ro-title{display:flex!important;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink)}
+.ro-meta{font-size:13px;color:var(--muted)}
+.auth-note{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0!important}
+.auth-note .i{margin-top:2px;color:var(--muted)}
+.preview{pointer-events:none}
+.preview .card{box-shadow:none}
+/* rodapé */
+.footer .brandname{color:#fff}
+.footer .brandmeta{color:#aab5c8}
+.footer h2{text-transform:uppercase}
+.footer-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:10px;background:rgba(84,214,169,.12);color:#7ee2bd;font-size:12px;font-weight:700}
+.footer-badge .i{width:16px;height:16px}
+.footer .footer-reset{display:inline-flex;align-items:center;gap:8px;margin-top:4px;color:#e8edf6;font-weight:600}
+.footer .footer-reset .i{width:16px;height:16px}
+.footer-bottom{gap:16px;flex-wrap:wrap}
+/* responsivo */
+@media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){
+ .mobile-menu{display:grid}
+ .steps{grid-template-columns:1fr}
+ .job{grid-template-columns:1fr}
+ .job-aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+ .stat-row{grid-template-columns:repeat(3,1fr);gap:12px}
+ .navright .user-chip{display:none}
+ .choice-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .page-head h1{font-size:24px}
+ .cat-grid{grid-template-columns:1fr}
+ .stat-row{grid-template-columns:1fr}
+ .summary{grid-template-columns:1fr;gap:2px}
+ .summary dd{margin-bottom:10px}
+ .fl-card,.job,.proposal,.form-card,.welcome{padding:20px}
+ .fl-foot .actions,.proposal-foot .actions{width:100%}
+ .fl-foot .actions .btn,.proposal-foot .actions .btn{flex:1}
+ .step-name{display:none}
+ .wizard-steps li.current .step-name{display:block;position:absolute;top:40px;white-space:nowrap}
+ .wizard-head{padding-bottom:40px}
+ .modal{padding:22px}
+ .role-choice{grid-template-columns:1fr}
+ .hero-actions .btn{flex:1}
+ .profile-content{padding:4px 20px 22px}
+ .review-meta{text-align:left}
+ .navright .btn-sm span{display:none}
+}
+
+/* ajustes finais da revisão */
+.profile-content > .review:first-child{margin-top:6px}
+.choice-section{padding:44px 0}
+.choice-section + .section{padding-top:36px}
+.map-image-wrap{position:relative}
+.map-image-wrap iframe{position:relative;z-index:1;background:transparent}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b5d2e;font-weight:700;font-size:14px}
+.map-fallback .i{width:28px;height:28px}
+.toast{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.08)}
+body[data-theme="dark"] .toast{background:#24304a;border-color:#344156;color:#edf1f7}
+@media(max-width:850px){
+ .navwrap{flex-wrap:wrap}
+ .brand{order:1}
+ .navright{order:2;margin-left:auto;gap:8px}
+ .mobile-menu{order:3;margin-left:4px}
+ .navlinks{order:4;flex-basis:100%;padding:6px 0 10px}
+}
+@media(max-width:600px){
+ .navright .btn{font-size:12px;padding:9px 12px}
+ .navright .btn-sm span{display:none}
+ .navright .btn-sm .i{margin:0}
+}
+@media(max-width:420px){
+ .navright .btn-primary{display:none}
+ .brandname{font-size:15px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Pular para o conteúdo</a>
+<header class="topbar"><div class="navwrap">
+ <a href="#" class="brand" data-route="home" aria-label="Rede Freela, página inicial">
+  <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M12 12v7m-4 2h8m-4-2h-4"/><path d="M8 5h8"/></svg></span>
+  <span class="brandname">Rede Freela</span>
+ </a>
+ <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ <nav class="navlinks" id="navLinks" aria-label="Menu principal"></nav>
+ <div class="navright" id="navRight"></div>
+</div></header>
+<main id="app" tabindex="-1"></main>
+<footer class="footer" id="footer">
+ <div class="footer-inner">
+  <div>
+   <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M12 12v7m-4 2h8m-4-2h-4"/></svg></span><span><span class="brandname">Rede Freela</span><span class="brandmeta">São Roque e região</span></span></div>
+   <p>Plataforma de intermediação direta entre freelancers da região e restaurantes, hotéis, pousadas, vinícolas e espaços de eventos de São Roque.</p>
+   <span class="footer-badge"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Em conformidade com a LGPD (Lei 13.709/2018)</span>
+  </div>
+  <div><h2>Navegação</h2><a href="#" data-route="home">Página inicial</a><a href="#" data-route="jobs">Vagas abertas</a><a href="#" data-route="search">Buscar freelancers</a><a href="#" data-route="publish">Publicar vaga</a><a href="#" data-route="messages" data-auth-only="true">Mensagens</a></div>
+  <div><h2>Categorias</h2><a href="#" data-action="category" data-category="Garçom / Atendimento">Garçom e atendimento</a><a href="#" data-action="category" data-category="Cozinha / Gastronomia">Cozinha e gastronomia</a><a href="#" data-action="category" data-category="Camareira / Hotelaria">Hotelaria e pousadas</a><a href="#" data-action="category" data-category="Bar / Copa &amp; Adega">Bar, copa e adega</a></div>
+  <div><h2>Demonstração</h2><p>Protótipo navegável para apresentação dos fluxos da Rede Freela. Não realiza contratação nem pagamento real.</p><button type="button" class="footer-reset" data-action="reset"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M8 16H3v5"/></svg>Restaurar dados demonstrativos</button></div>
+ </div>
+ <div class="footer-bottom"><span>© 2026 Rede Freela · Protótipo acadêmico · Fatec São Roque</span><span>Polo Estrada do Vinho · São Roque/SP</span></div>
+</footer>
+<div id="modalRoot"></div><div id="toastRoot" role="status" aria-live="polite" aria-atomic="true"></div><div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =========================================================
+   Rede Freela – protótipo navegável (dados no localStorage)
+   ========================================================= */
+const $=(s,root=document)=>root.querySelector(s);
+const $$=(s,root=document)=>[...root.querySelectorAll(s)];
+const KEY='redeFreelaPrototypeV5';
+const SCHEMA=2;
+const DEMO_PASSWORD='123456';
+
+/* ---------- Ícones (traço único, 24x24) ---------- */
+const ICONS={
+ home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ plus:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',
+ briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ bell:'<path d="M3 20h18"/><path d="M20 16a8 8 0 0 0-16 0z"/><path d="M12 4v4M10 4h4"/>',
+ utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+ bed:'<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+ sparkles:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
+ wine:'<path d="M8 22h8"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5z"/><path d="M7.4 9h9.2"/>',
+ calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ star:'<path fill="currentColor" stroke="none" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/>',
+ starEmpty:'<path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5L2.6 9.3l6.5-.9z"/>',
+ arrowRight:'<path d="M5 12h14M12 5l7 7-7 7"/>',
+ arrowLeft:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+ external:'<path d="M15 3h6v6M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+ inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+ award:'<circle cx="12" cy="8" r="6"/><path d="M15.5 12.9 17 22l-5-3-5 3 1.5-9.1"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+};
+function ico(name,cls=''){return `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]||''}</svg>`}
+
+/* ---------- Dados fixos ---------- */
+const CITIES=['São Roque','Mairinque','Ibiúna','Sorocaba'];
+const SEGMENTS=['Restaurantes & Adegas','Hotéis & Pousadas','Vinícolas & Enoturismo','Chácaras & Eventos','Cafés & Empórios'];
+const AVAILABILITY=['Finais de semana e feriados','Sextas, sábados, domingos e feriados','Durante a semana','Disponibilidade flexível'];
+const QUALIFICATIONS=['Atendimento ao público','Boas práticas na manipulação de alimentos','Serviço à americana e à francesa','Noções de vinhos e degustação','Arrumação padrão hotelaria','Limpeza pesada e pós-evento','Agilidade em salão lotado','Comanda eletrônica'];
+const CATEGORIES=[
+ {name:'Garçom / Atendimento',desc:'Atendimento em salão, mesas, varandas e eventos.',icon:'bell'},
+ {name:'Cozinha / Gastronomia',desc:'Cozinheiros, auxiliares de cozinha e churrasqueiros.',icon:'utensils'},
+ {name:'Camareira / Hotelaria',desc:'Arrumação de chalés, quartos e governança.',icon:'bed'},
+ {name:'Limpeza / Faxina',desc:'Faxina geral, pós-evento e higienização comercial.',icon:'sparkles'},
+ {name:'Bar / Copa & Adega',desc:'Copeiros, barmen e apoio em degustação de vinhos.',icon:'wine'},
+ {name:'Recepção & Eventos',desc:'Recepção, organização e apoio operacional.',icon:'calendar'}
+];
+
+/* ---------- Dados demonstrativos ---------- */
+const seedAccounts=()=>[
+ {name:'Lucas Mendes',email:'lucas@redefreela.demo',password:DEMO_PASSWORD,role:'freelancer',phone:'(11) 99999-9999',city:'São Roque',profileId:'lucas'},
+ {name:'Mariana Oliveira',email:'mariana@redefreela.demo',password:DEMO_PASSWORD,role:'contractor',phone:'(11) 98888-8888',city:'São Roque',business:'Vinícola & Restaurante Bella Vista',segment:'Vinícolas & Enoturismo'},
+ {name:'Roberto Lima',email:'roberto@casarao.demo',password:DEMO_PASSWORD,role:'contractor',phone:'(11) 97777-7777',city:'São Roque',business:'Restaurante Casarão',segment:'Restaurantes & Adegas'},
+ {name:'Ana Paula Ribeiro',email:'ana@recantodasvideiras.demo',password:DEMO_PASSWORD,role:'contractor',phone:'(11) 96666-6666',city:'São Roque',business:'Pousada Recanto das Videiras',segment:'Hotéis & Pousadas'}
+];
+const seedJobs=()=>[
+ {id:1,ownerEmail:'mariana@redefreela.demo',title:'Reforço de garçons para almoço de fim de semana',area:'Garçom / Atendimento',type:'Vinícolas & Enoturismo',desc:'Buscamos 2 garçons com experiência para atendimento às mesas do restaurante e da área externa durante o movimento de sábado e domingo. Oferecemos refeição no local.',establishment:'Vinícola & Restaurante Bella Vista',city:'São Roque',min:180,max:240,date:'02/12/2026',schedule:'Sábado e domingo, das 10h30 às 17h30'},
+ {id:2,ownerEmail:'roberto@casarao.demo',title:'Cozinheiro(a) diarista para temporada de feriado',area:'Cozinha / Gastronomia',type:'Restaurantes & Adegas',desc:'Restaurante típico na Estrada do Vinho precisa de cozinheiro(a) experiente para apoio na praça quente, montagem de pratos e preparo de porções.',establishment:'Restaurante Casarão',city:'São Roque',min:220,max:300,date:'01/12/2026',schedule:'Feriado prolongado e fim de semana, das 9h às 17h'},
+ {id:3,ownerEmail:'ana@recantodasvideiras.demo',title:'Camareira para diárias de check-out',area:'Camareira / Hotelaria',type:'Hotéis & Pousadas',desc:'Pousada com 18 chalés no Roteiro do Vinho procura camareira para reforço na limpeza dos quartos, troca de enxoval e organização das áreas comuns.',establishment:'Pousada Recanto das Videiras',city:'São Roque',min:160,max:210,date:'30/11/2026',schedule:'Sexta a segunda-feira, das 11h às 17h'},
+ {id:4,ownerEmail:'mariana@redefreela.demo',title:'Auxiliar de cozinha para o feriado',area:'Cozinha / Gastronomia',type:'Vinícolas & Enoturismo',desc:'Apoio no pré-preparo, montagem de pratos e organização da cozinha durante o feriado. Experiência com cozinha italiana é um diferencial.',establishment:'Vinícola & Restaurante Bella Vista',city:'São Roque',min:200,max:260,date:'02/12/2026',schedule:'Feriado prolongado, das 9h às 16h'}
+];
+const seedProfiles=()=>[
+ {id:'lucas',name:'Lucas Mendes',short:'Lucas Mendes',available:true,role:'Garçom e atendente de salão',city:'São Roque',price:190,response:'30 min',jobsDone:38,availability:'Sextas, sábados, domingos e feriados',work:'Restaurante Casarão · Vinícola & Restaurante Bella Vista',
+  bio:'3 anos de experiência atendendo mesas em restaurantes típicos, adegas e eventos de fim de semana na Estrada do Vinho. Habituado ao alto fluxo de turistas aos sábados, domingos e na temporada de colheita.',
+  skills:['Atendimento ao público e turistas','Serviço à americana e à francesa','Noções de serviço de vinhos','Agilidade em salão lotado'],areas:['Garçom / Atendimento','Bar / Copa & Adega'],
+  history:[['Vinícola & Restaurante Bella Vista','Atendimento em degustação','2025 – atual'],['Restaurante Casarão','Garçom','2022 – 2025']],
+  reviews:[{author:'Mariana Oliveira',business:'Vinícola & Restaurante Bella Vista',rating:5,text:'Pontual, atencioso com os clientes e muito ágil no salão lotado de domingo. Já combinamos as próximas diárias.',date:'24/11/2026'},{author:'Roberto Lima',business:'Restaurante Casarão',rating:5,text:'Conhece bem o serviço de vinhos e se entrosou rápido com a equipe fixa.',date:'10/11/2026'},{author:'Ana Paula Ribeiro',business:'Pousada Recanto das Videiras',rating:4,text:'Ótimo atendimento no café da manhã do evento. Chegou alguns minutos atrasado, mas compensou no serviço.',date:'19/10/2026'}]},
+ {id:'carla',name:'Carla Regina dos Santos',short:'Carla Regina',available:true,role:'Cozinheira e auxiliar de cozinha',city:'São Roque',price:240,response:'1 hora',jobsDone:52,availability:'Finais de semana e feriados',work:'Trattoria do Vale · Pousada Recanto das Videiras',
+  bio:'6 anos atuando em cozinhas de restaurantes italianos e pousadas de São Roque. Experiência em praça quente, controle de estoque diário e no ritmo intenso do almoço turístico.',
+  skills:['Boas práticas na manipulação de alimentos','Massas, risotos e carnes','Buffet e café colonial','Organização de pré-preparo (mise en place)'],areas:['Cozinha / Gastronomia'],
+  history:[['Trattoria do Vale','Cozinheira','2020 – 2025'],['Pousada Recanto das Videiras','Auxiliar de cozinha','2018 – 2020']],
+  reviews:[{author:'Roberto Lima',business:'Restaurante Casarão',rating:5,text:'Segurou a praça quente sozinha no feriado. Organização impecável.',date:'17/11/2026'},{author:'Ana Paula Ribeiro',business:'Pousada Recanto das Videiras',rating:5,text:'Café colonial caprichado e cozinha sempre limpa no fim do turno.',date:'03/11/2026'}]},
+ {id:'patricia',name:'Patrícia Aparecida Lima',short:'Patrícia Lima',available:false,role:'Camareira e governança hoteleira',city:'Mairinque',price:175,response:'1 hora',jobsDone:27,availability:'Segunda a sábado',work:'Hotel Fazenda Serra do Vinho · Pousada Vila das Flores',
+  bio:'5 anos em hotéis e pousadas da região, cuidando de limpeza, troca de enxoval e preparação de suítes com capricho e discrição.',
+  skills:['Arrumação de quartos e chalés','Higienização de áreas comuns','Organização de enxoval','Limpeza pós-evento'],areas:['Camareira / Hotelaria','Limpeza / Faxina'],
+  history:[['Hotel Fazenda Serra do Vinho','Camareira','2021 – atual'],['Pousada Vila das Flores','Auxiliar de governança','2019 – 2021']],
+  reviews:[{author:'Ana Paula Ribeiro',business:'Pousada Recanto das Videiras',rating:5,text:'Quartos impecáveis e muito cuidado com o enxoval.',date:'21/11/2026'},{author:'Mariana Oliveira',business:'Vinícola & Restaurante Bella Vista',rating:4,text:'Trabalho caprichado na limpeza pós-evento.',date:'29/10/2026'}]},
+ {id:'rafael',name:'Rafael Augusto Oliveira',short:'Rafael Oliveira',available:true,role:'Cozinheiro',city:'São Roque',price:260,response:'45 min',jobsDone:41,availability:'Sábados, domingos e feriados',work:'Restaurante Quinta do Olivardo · Cantina da Serra',
+  bio:'Cozinheiro com seis anos de experiência, dois deles como freelancer. Especialista em gastronomia regional, massas e operação em dias de grande movimento.',
+  skills:['Cozinha quente e fria','Gastronomia regional','Controle de praça','Boas práticas de manipulação'],areas:['Cozinha / Gastronomia'],
+  history:[['Cantina da Serra','Cozinheiro freelancer','2024 – atual'],['Restaurante Quinta do Olivardo','Cozinheiro','2020 – 2024']],
+  reviews:[{author:'Roberto Lima',business:'Restaurante Casarão',rating:5,text:'Excelente com massas e muito rápido nos horários de pico.',date:'26/11/2026'}]}
+];
+const seedProposals=()=>[
+ {id:1,jobId:1,freelancerId:'lucas',message:'Tenho disponibilidade para sábado e domingo e conheço bem o movimento da Estrada do Vinho.',price:190,status:'Enviada',date:'02/12/2026'},
+ {id:2,jobId:4,freelancerId:'carla',message:'Tenho experiência em cozinha de feriado e posso chegar às 8h30 para adiantar o pré-preparo.',price:240,status:'Enviada',date:'01/12/2026'}
+];
+const seedConversations=()=>[
+ {id:'c-lucas-mariana',freelancerId:'lucas',contractorEmail:'mariana@redefreela.demo',unread:{freelancer:true,contractor:false},items:[
+  {from:'contractor',text:'Olá, Lucas! Vi no seu currículo que você já trabalhou no Restaurante Casarão. Tem disponibilidade para fazer diária de garçom aqui na Bella Vista neste sábado e domingo?',time:'14:30'},
+  {from:'freelancer',text:'Olá, Mariana, boa tarde! Tenho disponibilidade, sim, para os dois dias. Conheço bem o movimento da Estrada do Vinho e já tenho uniforme social preto completo.',time:'14:45'},
+  {from:'contractor',text:'Perfeito! O horário é das 10h30 às 17h30, com almoço da equipe às 10h. Posso confirmar sua vaga para sábado e domingo?',time:'15:02'}]},
+ {id:'c-carla-mariana',freelancerId:'carla',contractorEmail:'mariana@redefreela.demo',unread:{freelancer:false,contractor:true},items:[
+  {from:'freelancer',text:'Olá, Mariana! Vi que vocês procuram reforço na cozinha para o feriado. Tenho disponibilidade e gostaria de conversar sobre horários e detalhes da diária.',time:'09:20'}]}
+];
+function freshState(){return {schema:SCHEMA,user:null,accounts:seedAccounts(),profiles:seedProfiles(),jobs:seedJobs(),proposals:seedProposals(),messages:seedConversations()}}
+
+/* ---------- Estado ---------- */
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){state=null}
+if(!state||state.schema!==SCHEMA)state=freshState();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+save();
+let savedTheme=null;try{savedTheme=localStorage.getItem('redeFreelaTheme')}catch(e){}
+document.body.dataset.theme=savedTheme||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+
+let route='home',lastRoute=null,pendingRoute=null;
+let regRole='freelancer',regStep=1,regData={};
+let jobsTab='open',jobsArea=null,manageTab='published',profileTab='experience';
+let activeChat=null,viewProfileId=null;
+let filters={keyword:'',city:'Todas as cidades',area:'Todas as funções',available:false};
+let modalReturnFocus=null,toastTimer=null;
+
+const NAV={
+ visitor:[['home','Início','home'],['jobs','Vagas abertas','briefcase'],['search','Buscar freelancers','search'],['publish','Publicar vaga','plus']],
+ freelancer:[['home','Início','home'],['jobs','Vagas','briefcase'],['messages','Mensagens','message'],['profile','Meu perfil','user']],
+ contractor:[['home','Início','home'],['search','Buscar freelancers','search'],['publish','Publicar vaga','plus'],['manage','Minhas vagas','briefcase'],['messages','Mensagens','message']]
+};
+const ALLOWED={visitor:['home','register'],freelancer:['home','jobs','messages','profile'],contractor:['home','search','publish','manage','messages','profile']};
+const PAGE_TITLES={home:'Início',register:'Criar conta',search:'Buscar freelancers',publish:'Publicar vaga',manage:'Minhas vagas',jobs:'Vagas',messages:'Mensagens',profile:'Perfil'};
+
+/* ---------- Utilitários ---------- */
+function esc(s=''){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(n=''){return String(n).trim().split(/\s+/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase()||'RF'}
+function firstName(n=''){return String(n).trim().split(/\s+/)[0]||''}
+const today=()=>new Date().toLocaleDateString('pt-BR');
+const nowTime=()=>new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const brl=n=>'R$ '+Number(n||0).toLocaleString('pt-BR');
+const plural=(n,one,many)=>n===1?one:many;
+function avgRating(p){return p&&p.reviews&&p.reviews.length?p.reviews.reduce((a,r)=>a+r.rating,0)/p.reviews.length:null}
+const fmtRating=v=>v==null?'—':v.toFixed(1).replace('.',',');
+function stars(v){const full=Math.round(v||0);return `<span class="stars" aria-hidden="true">${[1,2,3,4,5].map(i=>ico(i<=full?'star':'starEmpty')).join('')}</span>`}
+function userRole(){return state.user?state.user.role:'visitor'}
+const profileById=id=>state.profiles.find(p=>p.id===id);
+const accountByEmail=e=>state.accounts.find(a=>a.email===e);
+const jobById=id=>state.jobs.find(j=>j.id===Number(id));
+function myProfile(){return userRole()==='freelancer'?profileById(state.user.profileId):null}
+function myJobs(){return userRole()==='contractor'?state.jobs.filter(j=>j.ownerEmail===state.user.email):[]}
+function receivedProposals(){const ids=new Set(myJobs().map(j=>j.id));return state.proposals.filter(p=>ids.has(p.jobId))}
+function sentProposals(){return userRole()==='freelancer'?state.proposals.filter(p=>p.freelancerId===state.user.profileId):[]}
+function proposalFor(jobId){return sentProposals().find(p=>p.jobId===jobId)}
+function myConvs(){const r=userRole();if(r==='visitor')return [];return state.messages.filter(c=>r==='freelancer'?c.freelancerId===state.user.profileId:c.contractorEmail===state.user.email)}
+function unreadCount(){const r=userRole();return myConvs().filter(c=>c.unread&&c.unread[r]).length}
+function convOther(c){
+ if(userRole()==='freelancer'){const a=accountByEmail(c.contractorEmail)||{};const n=a.name||'Contratante';return {name:n,subtitle:a.business||'Estabelecimento contratante',avatar:initials(n)}}
+ const p=profileById(c.freelancerId)||{};const n=p.short||p.name||'Freelancer';return {name:n,subtitle:(p.role||'Freelancer')+' · '+(p.city||'São Roque'),avatar:initials(n),profileId:p.id};
+}
+function openConversation(target){
+ const r=userRole();let freelancerId,contractorEmail;
+ if(r==='contractor'){freelancerId=target;contractorEmail=state.user.email}
+ else if(r==='freelancer'){freelancerId=state.user.profileId;contractorEmail=target}
+ if(!freelancerId||!contractorEmail)return null;
+ let c=state.messages.find(x=>x.freelancerId===freelancerId&&x.contractorEmail===contractorEmail);
+ if(!c){c={id:'c-'+Date.now(),freelancerId,contractorEmail,unread:{freelancer:false,contractor:false},items:[]};state.messages.unshift(c)}
+ activeChat=c.id;save();return c;
+}
+function statusBadge(s){
+ if(s==='Aceita')return '<span class="badge badge-green">Aceita</span>';
+ if(s==='Recusada')return '<span class="badge badge-gray">Recusada</span>';
+ return '<span class="badge badge-amber">Aguardando resposta</span>';
+}
+function availBadge(p){return p.available===false?'<span class="badge badge-gray">Indisponível</span>':'<span class="badge badge-green">Disponível</span>'}
+function options(list,current){return list.map(v=>`<option ${v===current?'selected':''}>${esc(v)}</option>`).join('')}
+function pageHead(kicker,title,desc,actions=''){return `<header class="page-head"><div><span class="kicker">${kicker}</span><h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</div>${actions?`<div class="actions">${actions}</div>`:''}</header>`}
+function emptyState(icon,title,text,action=''){return `<div class="card empty"><div class="empty-icon">${ico(icon)}</div><strong>${title}</strong><p>${text}</p>${action}</div>`}
+
+/* ---------- Acessibilidade ---------- */
+function toast(msg){const root=$('#toastRoot');clearTimeout(toastTimer);root.innerHTML='';setTimeout(()=>{root.innerHTML=`<div class="toast">${esc(msg)}</div>`;toastTimer=setTimeout(()=>root.innerHTML='',6000)},50)}
+function announce(msg){const r=$('#srStatus');r.textContent='';setTimeout(()=>r.textContent=msg,60)}
+function linkLabels(root,prefix){
+ const used={};
+ root.querySelectorAll('.field').forEach(f=>{
+  const label=f.querySelector(':scope > label');if(!label)return;
+  const ctrl=f.querySelector(':scope > input, :scope > select, :scope > textarea, :scope > .search-input > input');
+  if(ctrl){
+   if(!ctrl.id){const base=prefix+'-'+(ctrl.name||'campo');used[base]=(used[base]||0)+1;ctrl.id=used[base]>1?base+'-'+used[base]:base}
+   label.htmlFor=ctrl.id;
+   const help=f.querySelector(':scope > .helper');if(help){if(!help.id)help.id=ctrl.id+'-ajuda';ctrl.setAttribute('aria-describedby',help.id)}
+   return;
+  }
+  const group=f.querySelector('.chip-list');
+  if(group){if(!label.id)label.id=prefix+'-grupo-'+(Object.keys(used).length+1)+'-'+Math.random().toString(36).slice(2,6);group.setAttribute('role','group');group.setAttribute('aria-labelledby',label.id)}
+ });
+}
+function focusKey(el){
+ if(!el||el===document.body||!$('#app').contains(el))return null;
+ if(el.id)return '#'+CSS.escape(el.id);
+ const ds=el.dataset;
+ if(ds.action){let k='[data-action="'+ds.action+'"]';for(const n of ['tab','chat','id','job','role','category','skill','area'])if(ds[n])k+='[data-'+n+'="'+CSS.escape(ds[n])+'"]';return k}
+ if(el.name)return '[name="'+el.name+'"]'+(el.type==='radio'?'[value="'+CSS.escape(el.value)+'"]':'');
+ return null;
+}
+function markError(selector,msg){toast(msg);const el=$(selector);if(el){el.setAttribute('aria-invalid','true');el.focus()}}
+
+/* ---------- Cabeçalho ---------- */
+function renderHeader(){
+ const r=userRole();const unread=r==='visitor'?0:unreadCount();
+ $('#navLinks').innerHTML=NAV[r].map(([id,label,icon])=>`<button class="navlink ${route===id?'active':''}" ${route===id?'aria-current="page"':''} data-route="${id}">${ico(icon)}<span>${label}</span>${id==='messages'&&unread?`<span class="nav-badge"><span class="sr-only">(</span>${unread}<span class="sr-only"> ${plural(unread,'não lida','não lidas')})</span></span>`:''}</button>`).join('');
+ const dark=document.body.dataset.theme==='dark';
+ const label=dark?'Ativar modo claro':'Ativar modo escuro';
+ const theme=`<button class="theme-toggle" data-action="toggle-theme" aria-label="${label}" title="${label}">${ico(dark?'sun':'moon')}</button>`;
+ $('#navRight').innerHTML=r==='visitor'
+  ?`${theme}<button class="btn btn-outline btn-sm" data-action="login">Entrar</button><button class="btn btn-primary btn-sm" data-action="choose-register">Criar conta</button>`
+  :`${theme}<div class="user-chip"><span class="avatar" aria-hidden="true">${initials(state.user.name)}</span><span><strong>${esc(firstName(state.user.name))}</strong><small>${r==='freelancer'?'Freelancer':'Contratante'}</small></span></div><button class="btn btn-outline btn-sm" data-action="logout" aria-label="Sair">${ico('logout')}<span>Sair</span></button>`;
+ $$('[data-auth-only]').forEach(el=>el.hidden=r==='visitor');
+}
+
+/* ---------- Renderização ---------- */
+function render(){
+ const app=$('#app');
+ const pages={home:renderHome,register:renderRegister,search:renderSearch,publish:renderPublish,manage:renderManage,jobs:renderJobs,messages:renderMessages,profile:renderProfile};
+ const routeChanged=lastRoute!==route,firstRender=lastRoute===null;
+ const key=routeChanged?null:focusKey(document.activeElement);
+ app.innerHTML=(pages[route]||renderHome)();
+ renderHeader();
+ linkLabels(app,'campo');
+ lastRoute=route;
+ document.title=(PAGE_TITLES[route]||'Início')+' | Rede Freela';
+ const chat=$('#chatMessages');if(chat)chat.scrollTop=chat.scrollHeight;
+ if(routeChanged){
+  window.scrollTo({top:0,behavior:'instant'});
+  if(!firstRender){const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}else app.focus({preventScroll:true})}
+ }else if(key){const el=$(key);if(el)el.focus({preventScroll:true})}
+}
+
+/* ---------- Início ---------- */
+function renderHome(){
+ const r=userRole();const name=state.user?esc(firstName(state.user.name)):'';
+ const heroAction=r==='freelancer'
+  ?`<div class="hero-actions"><button class="btn btn-primary btn-lg" data-route="jobs">${ico('briefcase')}<span>Ver vagas abertas</span></button><button class="btn btn-outline btn-lg" data-route="profile">${ico('user')}<span>Meu perfil</span></button></div>`
+  :`<form class="searchbar" id="homeSearchForm" role="search" aria-label="Buscar freelancers"><input id="homeSearch" name="q" autocomplete="off" placeholder="Ex.: garçom, cozinheira, camareira" aria-label="Função ou palavra-chave"><span class="sep" aria-hidden="true"></span><select id="homeCity" aria-label="Cidade"><option>Todas as cidades</option>${options(CITIES,'São Roque')}</select><button class="btn btn-primary" type="submit">${ico('search')}<span>Buscar</span></button></form>`;
+ let band='';
+ if(r==='visitor'){
+  band=`<section class="choice-section" aria-label="Escolha como participar"><div class="choice-grid">
+   <div class="card choice-card"><div><div class="icon-tile">${ico('user')}</div><h2>Quero trabalhar como freelancer</h2><p>Mostre onde já trabalhou, suas qualificações e sua disponibilidade para receber convites de diárias.</p></div><button class="btn btn-primary" data-action="register-role" data-role="freelancer"><span>Cadastrar freelancer</span>${ico('arrowRight')}</button></div>
+   <div class="card choice-card"><div><div class="icon-tile">${ico('building')}</div><h2>Tenho um restaurante, hotel ou vinícola</h2><p>Publique vagas para fins de semana, feriados e temporadas e encontre profissionais da região.</p></div><button class="btn btn-primary" data-action="register-role" data-role="contractor"><span>Cadastrar estabelecimento</span>${ico('arrowRight')}</button></div>
+  </div></section>`;
+ }else if(r==='freelancer'){
+  const p=myProfile();const match=state.jobs.filter(j=>p&&p.areas.includes(j.area)).length;
+  band=`<section class="choice-section" aria-label="Resumo"><div class="choice-grid one"><div class="card welcome"><div><h2>Olá, ${name}!</h2><p>Há <strong>${state.jobs.length}</strong> ${plural(state.jobs.length,'vaga aberta','vagas abertas')} no Roteiro do Vinho, <strong>${match}</strong> na sua área de atuação.</p></div><div class="actions"><button class="btn btn-outline" data-action="go-sent">Minhas propostas</button><button class="btn btn-primary" data-route="jobs"><span>Ver vagas</span>${ico('arrowRight')}</button></div></div></div></section>`;
+ }else{
+  const props=receivedProposals();const pending=props.filter(p=>p.status==='Enviada').length;
+  band=`<section class="choice-section" aria-label="Resumo"><div class="choice-grid one"><div class="card welcome"><div><h2>Olá, ${name}!</h2><p>Você tem <strong>${pending}</strong> ${plural(pending,'proposta aguardando resposta','propostas aguardando resposta')} e <strong>${myJobs().length}</strong> ${plural(myJobs().length,'vaga publicada','vagas publicadas')}.</p></div><div class="actions"><button class="btn btn-outline" data-route="publish">${ico('plus')}<span>Publicar vaga</span></button><button class="btn btn-primary" data-action="go-received"><span>Ver propostas</span>${ico('arrowRight')}</button></div></div></div></section>`;
+ }
+ const how=r==='visitor'?`<section class="section"><div class="container flush"><div class="section-head"><span class="kicker">Como funciona</span><h2>Do cadastro à diária combinada</h2><p>Um caminho simples para quem precisa de reforço e para quem quer trabalhar na região.</p></div><ol class="steps">
+   <li class="card step"><span class="step-num" aria-hidden="true">1</span><h3>Crie seu perfil</h3><p>Freelancers mostram experiência e disponibilidade. Estabelecimentos cadastram o negócio.</p></li>
+   <li class="card step"><span class="step-num" aria-hidden="true">2</span><h3>Publique ou encontre</h3><p>Publique vagas para diárias ou busque profissionais por função, cidade e disponibilidade.</p></li>
+   <li class="card step"><span class="step-num" aria-hidden="true">3</span><h3>Combine direto</h3><p>Converse pela plataforma e alinhe horário, uniforme e valor da diária.</p></li>
+  </ol></div></section>`:'';
+ const cats=CATEGORIES.map(c=>{
+  const n=r==='freelancer'?state.jobs.filter(j=>j.area===c.name).length:state.profiles.filter(p=>p.areas.includes(c.name)).length;
+  const label=n===0?(r==='freelancer'?'Sem vagas no momento':'Ver profissionais'):r==='freelancer'?`${n} ${plural(n,'vaga aberta','vagas abertas')}`:`${n} ${plural(n,'freelancer','freelancers')}`;
+  return `<li><button class="cat" data-action="category" data-category="${esc(c.name)}"><span class="icon-tile">${ico(c.icon)}</span><span class="cat-text"><span class="cat-title">${esc(c.name)}</span><span class="cat-desc">${esc(c.desc)}</span><span class="cat-count">${label}${ico('arrowRight','i-sm')}</span></span></button></li>`;
+ }).join('');
+ return `<section class="hero"><div class="hero-grid">
+  <div><span class="eyebrow">${ico('pin','i-sm')}Estrada do Vinho · São Roque/SP</span>
+   <h1>Conectando freelancers aos comércios da <span>Estrada do Vinho</span></h1>
+   <p class="hero-copy">A Rede Freela aproxima restaurantes, hotéis, pousadas, vinícolas e espaços de eventos de São Roque a freelancers da região, suprindo a falta de mão de obra nos fins de semana, feriados e temporadas de alto fluxo turístico.</p>
+   ${heroAction}
+   <ul class="hero-stats"><li class="hero-benefit">${ico('check')}Talentos da região</li><li class="hero-benefit">${ico('check')}Diárias e demandas sazonais</li><li class="hero-benefit">${ico('check')}Contato direto</li></ul>
+  </div>
+  <div class="hero-side"><div class="map-card">
+   <div class="map-card-head"><div><h2>Conheça o Roteiro do Vinho</h2><p>São Roque · São Paulo</p></div><span class="tag">Mapa da região</span></div>
+   <div class="map-image-wrap"><div class="map-fallback" aria-hidden="true">${ico('pin')}<span>Mapa do Roteiro do Vinho</span></div><iframe src="https://www.roteirodovinho.com.br/assets/uploads/mapa.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Mapa oficial do Roteiro do Vinho de São Roque" loading="lazy"></iframe></div>
+   <div class="map-card-foot"><span>Vinícolas, restaurantes, pousadas e experiências locais</span><a href="https://www.roteirodovinho.com.br/assets/uploads/mapa.pdf" target="_blank" rel="noopener">Ver mapa completo${ico('external','i-sm')}<span class="sr-only"> (abre em nova aba)</span></a></div>
+  </div></div>
+ </div></section>
+ ${band}${how}
+ <section class="section ${how?'section-alt':''}"><div class="container flush"><div class="section-head"><span class="kicker">Categorias</span><h2>Áreas mais procuradas no Roteiro do Vinho</h2><p>Funções operacionais e de hospitalidade essenciais para o turismo de São Roque e região.</p></div><ul class="cat-grid">${cats}</ul></div></section>`;
+}
+
+/* ---------- Busca de freelancers ---------- */
+function filteredPeople(){
+ const kw=filters.keyword.trim().toLowerCase();
+ return state.profiles.filter(p=>(!kw||[p.name,p.role,p.bio,p.skills.join(' '),p.areas.join(' ')].join(' ').toLowerCase().includes(kw))
+  &&(filters.city==='Todas as cidades'||p.city===filters.city)
+  &&(filters.area==='Todas as funções'||p.areas.includes(filters.area))
+  &&(!filters.available||p.available!==false));
+}
+function filtersActive(){return !!(filters.keyword||filters.city!=='Todas as cidades'||filters.area!=='Todas as funções'||filters.available)}
+function flCard(p,preview=false){
+ const v=avgRating(p),n=(p.reviews||[]).length;const skills=p.skills||[];
+ return `<article class="card fl-card">
+  <div class="fl-head"><div class="avatar" aria-hidden="true">${initials(p.short||p.name)}</div><div class="fl-id"><h2 class="fl-name">${esc(p.name)}</h2><p class="fl-role">${esc(p.role)}</p></div>${availBadge(p)}</div>
+  <ul class="meta">
+   <li>${ico('pin')}${esc(p.city)}</li>
+   <li>${v==null?`${ico('starEmpty')}Novo na plataforma`:`<span class="star">${ico('star')}</span><span><strong>${fmtRating(v)}</strong> (${n} ${plural(n,'avaliação','avaliações')})</span>`}</li>
+   <li>${ico('briefcase')}${p.jobsDone||0} ${plural(p.jobsDone||0,'diária realizada','diárias realizadas')}</li>
+   ${p.response?`<li>${ico('clock')}Responde em ${esc(p.response)}</li>`:''}
+  </ul>
+  <p class="fl-bio">${esc(p.bio)}</p>
+  <div class="pills">${skills.slice(0,3).map(s=>`<span>${esc(s)}</span>`).join('')}${skills.length>3?`<span class="pill-alt">+${skills.length-3}</span>`:''}</div>
+  <div class="fl-foot"><div class="price"><span>Diária média</span><strong>${brl(p.price)}</strong></div>${preview?'':`<div class="actions"><button class="btn btn-outline btn-sm" data-action="open-chat" data-chat="${esc(p.id)}">${ico('message')}<span>Conversar</span></button><button class="btn btn-primary btn-sm" data-action="open-profile" data-id="${esc(p.id)}"><span>Ver perfil</span><span class="sr-only"> de ${esc(p.name)}</span>${ico('arrowRight')}</button></div>`}</div>
+ </article>`;
+}
+function renderSearch(){
+ const people=filteredPeople();const n=people.length;
+ return `<div class="container">${pageHead('São Roque e região','Buscar freelancers','Encontre profissionais para restaurantes, hotéis, pousadas, vinícolas e eventos da região.')}
+ <div class="results-layout">
+  <aside class="card filter-panel" aria-labelledby="filtersTitle">
+   <div class="filter-head"><h2 id="filtersTitle">Filtros</h2>${filtersActive()?'<button type="button" class="link-btn" data-action="clear-filters">Limpar filtros</button>':''}</div>
+   <form id="filterForm" role="search" class="filter-group"><label for="filterKeyword">Palavra-chave</label><div class="search-input"><input class="filter-input" id="filterKeyword" name="keyword" autocomplete="off" value="${esc(filters.keyword)}" placeholder="Ex.: vinhos, massas"><button type="submit" aria-label="Aplicar palavra-chave">${ico('search')}</button></div></form>
+   <div class="filter-group"><span class="group-label" id="cityLabel">Cidade</span><div class="radio-list" role="radiogroup" aria-labelledby="cityLabel">${['Todas as cidades',...CITIES].map(c=>`<label><input type="radio" name="filterCity" value="${c}" ${filters.city===c?'checked':''}> ${c}</label>`).join('')}</div></div>
+   <div class="filter-group"><label for="filterArea">Função</label><select class="filter-input" id="filterArea"><option>Todas as funções</option>${options(CATEGORIES.map(c=>c.name),filters.area)}</select></div>
+   <div class="divider"></div>
+   <label class="check-row"><input type="checkbox" id="filterAvailable" ${filters.available?'checked':''}> Apenas disponíveis</label>
+  </aside>
+  <section aria-labelledby="resultsCount"><p class="results-head" id="resultsCount"><strong>${n}</strong> ${plural(n,'freelancer encontrado','freelancers encontrados')}</p>
+   <div class="result-list">${n?people.map(p=>flCard(p)).join(''):emptyState('search','Nenhum freelancer encontrado','Tente outra palavra-chave, cidade ou função.','<button class="btn btn-outline btn-sm" data-action="clear-filters">Limpar filtros</button>')}</div>
+  </section>
+ </div></div>`;
+}
+
+/* ---------- Perfil ---------- */
+function renderProfile(){
+ const r=userRole();const own=r==='freelancer';
+ const p=own?myProfile():profileById(viewProfileId);
+ if(!p)return `<div class="container">${emptyState('user','Perfil não encontrado','Volte para a busca e escolha outro freelancer.','<button class="btn btn-primary btn-sm" data-route="search">Buscar freelancers</button>')}</div>`;
+ const v=avgRating(p),reviews=p.reviews||[],n=reviews.length;
+ const tabs=[['experience','Experiência'],['reviews',`Avaliações (${n})`]];
+ const experience=`<section aria-labelledby="sobre"><h3 id="sobre">Sobre</h3><p class="lead">${esc(p.bio)}</p></section>
+  <section aria-labelledby="hist"><h3 id="hist">Onde trabalhou</h3>${p.history.length?p.history.map(h=>`<div class="history-item"><strong>${esc(h[0])}</strong><span class="h-role">${esc(h[1])}</span><span class="h-period">${esc(h[2])}</span></div>`).join(''):'<p class="muted">Nenhum histórico informado.</p>'}</section>
+  <section aria-labelledby="quali"><h3 id="quali">Qualificações</h3><div class="pills">${p.skills.map(s=>`<span>${esc(s)}</span>`).join('')||'<span class="pill-alt">Não informadas</span>'}</div></section>
+  <section aria-labelledby="areas"><h3 id="areas">Áreas de atuação</h3><div class="pills">${p.areas.map(s=>`<span class="pill-alt">${esc(s)}</span>`).join('')}</div></section>`;
+ const reviewsHtml=n?reviews.map(rv=>`<article class="review"><div class="review-head"><div><strong>${esc(rv.author)}</strong><small>${esc(rv.business)}</small></div><div class="review-meta">${stars(rv.rating)}<span class="sr-only">Nota ${rv.rating} de 5.</span><small>${esc(rv.date)}</small></div></div><p>${esc(rv.text)}</p></article>`).join(''):`<div class="empty compact"><div class="empty-icon">${ico('starEmpty')}</div><strong>Ainda sem avaliações</strong><p>As avaliações aparecem depois que as primeiras diárias forem concluídas.</p></div>`;
+ const compat=own?state.jobs.filter(j=>p.areas.includes(j.area)):[];
+ return `<div class="container">
+  ${own?'':`<button class="back-link" data-route="search">${ico('arrowLeft')}<span>Voltar para a busca</span></button>`}
+  <div class="profile-grid"><div class="profile-main">
+   <section class="card profile-hero">
+    <div class="profile-top"><div class="avatar large" aria-hidden="true">${initials(p.short||p.name)}</div>
+     <div class="p-id"><div class="p-title"><h1>${esc(p.name)}</h1>${availBadge(p)}</div><p class="fl-role">${esc(p.role)}</p><p class="p-loc">${ico('pin','i-sm')}${esc(p.city)} e Roteiro do Vinho</p></div>
+     ${r==='contractor'?`<div class="actions"><button class="btn btn-outline" data-action="open-chat" data-chat="${esc(p.id)}">${ico('message')}<span>Conversar</span></button><button class="btn btn-primary" data-action="invite" data-id="${esc(p.id)}">${ico('send')}<span>Convidar para vaga</span></button></div>`:''}
+    </div>
+    ${own?`<p class="own-note">${ico('eye')}<span>É assim que os contratantes veem o seu perfil.</span></p>`:''}
+    <dl class="profile-stats">
+     <div class="stat"><dt>Diárias realizadas</dt><dd>${p.jobsDone||0}</dd></div>
+     <div class="stat"><dt>Avaliação média</dt><dd>${v==null?'Novo':`<span class="star">${ico('star')}</span>${fmtRating(v)} <small>(${n})</small>`}</dd></div>
+     <div class="stat"><dt>Tempo de resposta</dt><dd>${esc(p.response||'—')}</dd></div>
+    </dl>
+   </section>
+   <section class="card profile-body">
+    <div class="tabs" role="tablist" aria-label="Seções do perfil">${tabs.map(([id,l])=>`<button class="tab ${profileTab===id?'active':''}" role="tab" aria-selected="${profileTab===id}" aria-controls="profilePanel" data-action="profile-tab" data-tab="${id}">${l}</button>`).join('')}</div>
+    <div class="profile-content" role="tabpanel" id="profilePanel">${profileTab==='reviews'?reviewsHtml:experience}</div>
+   </section>
+  </div>
+  <aside class="sidebar-stack">
+   <section class="card sidebar-card" aria-labelledby="hireTitle"><h2 id="hireTitle" class="side-title">Contratação</h2>
+    <div class="price-box"><span class="range-label">Diária média</span><strong>${brl(p.price)}</strong></div>
+    <ul class="info-list"><li>${ico('calendar')}<div><small>Disponibilidade</small>${esc(p.availability)}</div></li><li>${ico('pin')}<div><small>Cidade base</small>${esc(p.city)}</div></li><li>${ico('building')}<div><small>Onde trabalhou</small>${esc(p.work)}</div></li></ul>
+   </section>
+   ${own?`<section class="card sidebar-card" aria-labelledby="compatTitle"><h2 id="compatTitle" class="side-title">Vagas na sua área</h2>${compat.length?compat.slice(0,3).map(j=>{const sent=proposalFor(j.id);return `<div class="mini-job"><span class="tag">${esc(j.area)}</span><strong>${esc(j.title)}</strong><span class="mini-meta">${esc(j.establishment)} · ${brl(j.min)} – ${brl(j.max)}</span>${sent?`<button class="btn btn-sm btn-block" disabled>${ico('check')}<span>Proposta enviada</span></button>`:`<button class="btn btn-primary btn-sm btn-block" data-action="send-proposal" data-job="${j.id}">Enviar proposta</button>`}</div>`}).join(''):'<p class="muted small">Nenhuma vaga aberta na sua área no momento.</p>'}</section>`:''}
+  </aside></div></div>`;
+}
+
+/* ---------- Vagas (freelancer) ---------- */
+function jobCard(j,mode){
+ let aside='';
+ if(mode==='freelancer'){const sent=proposalFor(j.id);aside=sent?`<button class="btn btn-sm btn-block" disabled>${ico('check')}<span>Proposta enviada</span></button>`:`<button class="btn btn-primary btn-sm btn-block" data-action="send-proposal" data-job="${j.id}">Enviar proposta<span class="sr-only"> para ${esc(j.title)}</span></button>`}
+ else if(mode==='owner'){const c=state.proposals.filter(p=>p.jobId===j.id).length;aside=`<button class="btn btn-outline btn-sm btn-block" data-action="go-received">${c} ${plural(c,'proposta','propostas')}</button>`}
+ return `<article class="card job">
+  <div class="job-main"><div class="pills"><span>${esc(j.area)}</span><span class="pill-alt">${esc(j.type)}</span></div>
+   <h2>${esc(j.title)}</h2>
+   <p class="est">${ico('building','i-sm')}${esc(j.establishment)} · ${esc(j.city)}</p>
+   <p class="desc">${esc(j.desc)}</p>
+   <ul class="meta"><li>${ico('calendar')}${esc(j.schedule||'A combinar')}</li><li>${ico('clock')}Publicada em ${esc(j.date)}</li></ul>
+  </div>
+  <aside class="job-aside"><span class="range-label">Diária</span><span class="range">${brl(j.min)} – ${brl(j.max)}</span>${aside}</aside>
+ </article>`;
+}
+function renderJobs(){
+ const sent=sentProposals();const list=jobsArea?state.jobs.filter(j=>j.area===jobsArea):state.jobs;
+ const tabs=[['open',`Vagas abertas (${state.jobs.length})`],['sent',`Minhas propostas (${sent.length})`]];
+ let body;
+ if(jobsTab==='open'){
+  body=`${jobsArea?`<div class="filter-chip">Área: <strong>${esc(jobsArea)}</strong><button type="button" data-action="clear-job-area" aria-label="Remover filtro de área">${ico('x','i-sm')}</button></div>`:''}${list.length?list.map(j=>jobCard(j,'freelancer')).join(''):emptyState('briefcase','Nenhuma vaga nesta área','Volte mais tarde ou veja todas as vagas abertas.','<button class="btn btn-outline btn-sm" data-action="clear-job-area">Ver todas as vagas</button>')}`;
+ }else{
+  body=sent.length?sent.map(p=>{const j=jobById(p.jobId);if(!j)return '';return `<article class="card proposal">
+   <div class="proposal-top"><div class="who"><span class="kicker-sm">${esc(j.establishment)}</span><h2>${esc(j.title)}</h2></div>${statusBadge(p.status)}</div>
+   <div class="proposal-body"><span class="sr-only">Sua mensagem: </span>${esc(p.message)}</div>
+   <div class="proposal-foot"><span class="info">Valor proposto: <strong>${brl(p.price)}</strong> · Enviada em ${esc(p.date)}</span><button class="btn btn-outline btn-sm" data-action="open-chat" data-chat="${esc(j.ownerEmail)}">${ico('message')}<span>Conversar com o contratante</span></button></div>
+  </article>`}).join(''):emptyState('send','Você ainda não enviou propostas','Escolha uma vaga aberta e apresente seu interesse.','<button class="btn btn-primary btn-sm" data-action="jobs-tab" data-tab="open">Ver vagas abertas</button>');
+ }
+ return `<div class="container">${pageHead('Roteiro do Vinho','Vagas','Encontre diárias abertas nos estabelecimentos da região e acompanhe suas propostas.')}
+  <div class="tabs-row" role="tablist" aria-label="Seções">${tabs.map(([id,l])=>`<button class="tab-link ${jobsTab===id?'active':''}" role="tab" aria-selected="${jobsTab===id}" data-action="jobs-tab" data-tab="${id}">${l}</button>`).join('')}</div>
+  <div class="result-list">${body}</div></div>`;
+}
+
+/* ---------- Minhas vagas (contratante) ---------- */
+function renderManage(){
+ const jobs=myJobs(),props=receivedProposals(),pending=props.filter(p=>p.status==='Enviada').length;
+ const tabs=[['published',`Vagas publicadas (${jobs.length})`],['received',`Propostas recebidas (${props.length})`]];
+ let body;
+ if(manageTab==='published'){
+  body=jobs.length?jobs.map(j=>jobCard(j,'owner')).join(''):emptyState('briefcase','Você ainda não publicou vagas','Publique a primeira vaga para receber propostas de freelancers da região.',`<button class="btn btn-primary btn-sm" data-route="publish">${ico('plus')}<span>Publicar vaga</span></button>`);
+ }else{
+  body=props.length?props.map(p=>{const f=profileById(p.freelancerId)||{name:'Freelancer',role:''};const j=jobById(p.jobId);return `<article class="card proposal">
+   <div class="proposal-top"><div class="avatar" aria-hidden="true">${initials(f.short||f.name)}</div><div class="who"><h2>${esc(f.short||f.name)}</h2><p class="fl-role">${esc(f.role)}</p></div>${statusBadge(p.status)}</div>
+   <p class="proposal-job">Vaga: <strong>${esc(j?j.title:'Vaga removida')}</strong></p>
+   <div class="proposal-body">${esc(p.message)}</div>
+   <div class="proposal-foot"><span class="info">Valor proposto: <strong>${brl(p.price)}</strong> · Recebida em ${esc(p.date)}</span>
+    <div class="actions"><button class="btn btn-outline btn-sm" data-action="open-profile" data-id="${esc(f.id||'')}">${ico('user')}<span>Ver perfil</span></button><button class="btn btn-outline btn-sm" data-action="open-chat" data-chat="${esc(p.freelancerId)}">${ico('message')}<span>Conversar</span></button>${p.status==='Enviada'?`<button class="btn btn-light btn-sm" data-action="proposal-status" data-id="${p.id}" data-status="Recusada">Recusar</button><button class="btn btn-primary btn-sm" data-action="proposal-status" data-id="${p.id}" data-status="Aceita">${ico('check')}<span>Aceitar</span></button>`:''}</div></div>
+  </article>`}).join(''):emptyState('inbox','Nenhuma proposta recebida','Quando um freelancer se candidatar às suas vagas, a proposta aparecerá aqui.');
+ }
+ return `<div class="container">${pageHead('Painel do contratante','Minhas vagas','Gerencie as vagas publicadas e responda às propostas dos freelancers.',`<button class="btn btn-primary" data-route="publish">${ico('plus')}<span>Publicar nova vaga</span></button>`)}
+  <dl class="stat-row"><div class="card stat-card"><dt>Vagas publicadas</dt><dd>${jobs.length}</dd></div><div class="card stat-card"><dt>Propostas recebidas</dt><dd>${props.length}</dd></div><div class="card stat-card"><dt>Aguardando resposta</dt><dd>${pending}</dd></div></dl>
+  <div class="tabs-row" role="tablist" aria-label="Seções">${tabs.map(([id,l])=>`<button class="tab-link ${manageTab===id?'active':''}" role="tab" aria-selected="${manageTab===id}" data-action="manage-tab" data-tab="${id}">${l}</button>`).join('')}</div>
+  <div class="result-list">${body}</div></div>`;
+}
+
+/* ---------- Publicar vaga ---------- */
+function renderPublish(){
+ const est=state.user.business||'';
+ return `<div class="container narrow">${pageHead('Roteiro do Vinho','Publicar vaga','Divulgue diárias de atendimento, cozinha, hotelaria, limpeza ou apoio em eventos.')}
+ <form id="jobForm" class="card form-card" novalidate>
+  <h2 class="form-section">Sobre a vaga</h2>
+  <div class="form-grid">
+   <div class="field full"><label>Título da vaga *</label><input name="title" required maxlength="60" placeholder="Ex.: Garçom para almoço de sábado e domingo"><span class="helper" id="titleCount">0/60 caracteres</span></div>
+   <div class="field full"><label>Atividades e benefícios *</label><textarea name="desc" required maxlength="400" placeholder="Descreva as atividades, o uniforme necessário e se há refeição no local."></textarea><span class="helper" id="descCount">0/400 caracteres</span></div>
+   <div class="field"><label>Função *</label><select name="area">${options(CATEGORIES.map(c=>c.name))}</select></div>
+   <div class="field"><label>Tipo de estabelecimento *</label><select name="type">${options(SEGMENTS,state.user.segment)}</select></div>
+   <div class="field full"><label>Dias e horários *</label><input name="schedule" required maxlength="80" placeholder="Ex.: Sábado e domingo, das 10h30 às 17h30"></div>
+  </div>
+  <h2 class="form-section">Valor e local</h2>
+  <div class="form-grid">
+   <div class="field"><label>Diária mínima (R$) *</label><input name="min" type="number" inputmode="numeric" min="1" required placeholder="160"></div>
+   <div class="field"><label>Diária máxima (R$) *</label><input name="max" type="number" inputmode="numeric" min="1" required placeholder="240"></div>
+   <div class="field"><label>Cidade *</label><select name="city">${options(CITIES,'São Roque')}</select></div>
+   <div class="field"><label>Nome do estabelecimento *</label><input name="establishment" required value="${esc(est)}"></div>
+  </div>
+  <div class="wizard-actions"><span class="helper">Campos com * são obrigatórios.</span><div class="actions-right"><button type="button" class="btn btn-soft" data-action="preview-job">${ico('eye')}<span>Pré-visualizar</span></button><button type="submit" class="btn btn-primary">${ico('check')}<span>Publicar vaga</span></button></div></div>
+ </form></div>`;
+}
+
+/* ---------- Mensagens ---------- */
+function renderMessages(){
+ const role=userRole();const convs=myConvs();const current=convs.find(c=>c.id===activeChat)||convs[0];
+ if(current){activeChat=current.id;if(current.unread&&current.unread[role]){current.unread[role]=false;save()}}
+ const other=current?convOther(current):null;
+ const list=convs.length?convs.map(c=>{const o=convOther(c);const last=c.items[c.items.length-1];const unread=c.unread&&c.unread[role]&&c.id!==current.id;return `<button type="button" class="chat-person ${c.id===current.id?'active':''}" ${c.id===current.id?'aria-current="true"':''} data-action="select-chat" data-chat="${esc(c.id)}"><span class="avatar" aria-hidden="true">${esc(o.avatar)}</span><span class="cp-text"><strong>${esc(o.name)}</strong><small>${esc(last?last.text:o.subtitle)}</small></span>${unread?'<span class="profile-dot" aria-hidden="true"></span><span class="sr-only">(mensagem não lida)</span>':''}</button>`}).join(''):'<p class="muted small cp-empty">Nenhuma conversa ainda.</p>';
+ const win=current?`<div class="chat-head"><span class="avatar" aria-hidden="true">${esc(other.avatar)}</span><div><h2 class="chat-title">${esc(other.name)}</h2><p class="chat-sub">${esc(other.subtitle)}</p></div>${role==='contractor'&&other.profileId?`<button class="btn btn-outline btn-sm" data-action="open-profile" data-id="${esc(other.profileId)}">${ico('user')}<span>Ver perfil</span></button>`:''}</div>
+  <div class="chat-messages" id="chatMessages" role="log" aria-label="Histórico da conversa">${current.items.length?'':'<p class="muted small chat-start">Comece a conversa enviando uma mensagem.</p>'}${current.items.map(m=>`<div class="bubble ${m.from===role?'mine':'theirs'}"><span class="sr-only">${m.from===role?'Você':esc(other.name)}: </span>${esc(m.text)}<time>${esc(m.time)}</time></div>`).join('')}</div>
+  <form class="chat-compose" id="chatForm"><input name="message" aria-label="Mensagem para ${esc(other.name)}" autocomplete="off" placeholder="Escreva sobre horários, diária ou local" required><button class="btn btn-primary" type="submit" aria-label="Enviar mensagem">${ico('send')}</button></form>`
+  :`<div class="empty chat-empty"><div class="empty-icon">${ico('message')}</div><strong>Nenhuma conversa selecionada</strong><p>${role==='contractor'?'Abra o perfil de um freelancer ou uma proposta recebida para iniciar uma conversa.':'Quando um contratante falar com você, ou você falar com um contratante, a conversa aparece aqui.'}</p></div>`;
+ return `<div class="container">${pageHead('Contato direto','Mensagens','Alinhe horário de chegada, endereço, uniforme e valor da diária.')}
+ <div class="card chat-layout"><aside class="chat-list" aria-label="Conversas"><h2 class="side-title">Conversas</h2>${list}<p class="chat-tip">${ico('shield','i-sm')}<span>Combine tudo por aqui para manter o histórico registrado.</span></p></aside><section class="chat-window" aria-label="Conversa">${win}</section></div></div>`;
+}
+
+/* ---------- Cadastro ---------- */
+const REG_STEPS={freelancer:['Dados pessoais','Experiência','Função e disponibilidade','Revisão'],contractor:['Responsável','Estabelecimento','Revisão']};
+function chips(list,selected,action,attr){return `<div class="chip-list" ${attr||''}>${list.map(x=>{const on=(selected||[]).includes(x);return `<button type="button" class="chip ${on?'selected':''}" aria-pressed="${on}" data-action="${action}" data-${action==='toggle-skill'?'skill':'area'}="${esc(x)}">${on?ico('check','i-sm'):''}${esc(x)}</button>`}).join('')}</div>`}
+function reviewList(){
+ const d=regData;
+ const rows=regRole==='freelancer'
+  ?[['Nome',d.name],['E-mail',d.email],['Telefone',d.phone],['Cidade',d.city],['Função principal',d.roleTitle],['Diária',d.daily?brl(d.daily):''],['Disponibilidade',d.availability],['Áreas',(d.areas||[]).join(', ')],['Qualificações',[...(d.skills||[]),...String(d.otherSkills||'').split(',').map(x=>x.trim()).filter(Boolean)].join(', ')]]
+  :[['Responsável',d.name],['E-mail',d.email],['Telefone',d.phone],['Estabelecimento',d.business],['Segmento',d.segment],['Cidade',d.city]];
+ return `<dl class="summary">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||'—')}</dd>`).join('')}</dl>`;
+}
+function renderRegister(){
+ const d=regData;const steps=REG_STEPS[regRole];const total=steps.length;const fl=regRole==='freelancer';
+ let body='';
+ if(fl&&regStep===1)body=`<div class="form-grid"><div class="field"><label>Nome completo *</label><input name="name" autocomplete="name" required placeholder="Ex.: Lucas Mendes" value="${esc(d.name)}"></div><div class="field"><label>E-mail *</label><input name="email" type="email" autocomplete="email" required placeholder="voce@email.com" value="${esc(d.email)}"></div><div class="field"><label>Telefone / WhatsApp *</label><input name="phone" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999" value="${esc(d.phone)}"></div><div class="field"><label>Cidade base *</label><select name="city">${options(CITIES,d.city)}</select></div><div class="field"><label>Senha *</label><input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo de 6 caracteres" value="${esc(d.password)}"></div><div class="field"><label>Confirmar senha *</label><input name="password2" type="password" autocomplete="new-password" required minlength="6" placeholder="Repita a senha" value="${esc(d.password2)}"></div></div>`;
+ if(fl&&regStep===2)body=`<fieldset class="notice"><legend>Onde já trabalhou *</legend><div class="form-grid three"><div class="field"><label>Estabelecimento</label><input name="workplace" required placeholder="Restaurante, hotel ou vinícola" value="${esc(d.workplace)}"></div><div class="field"><label>Função exercida</label><input name="workrole" required placeholder="Ex.: Garçom" value="${esc(d.workrole)}"></div><div class="field"><label>Período</label><input name="period" required placeholder="Ex.: 2023 – 2025" value="${esc(d.period)}"></div></div></fieldset>
+  <div class="field spaced"><label>Qualificações * <span class="label-note">(selecione as que se aplicam)</span></label>${chips(QUALIFICATIONS,d.skills,'toggle-skill','id="qualifications"')}</div>
+  <div class="field spaced"><label>Outras qualificações ou cursos</label><input name="otherSkills" placeholder="Separe por vírgula" value="${esc(d.otherSkills)}"></div>
+  <div class="field spaced"><label>Experiência profissional *</label><textarea name="experience" required placeholder="Há quanto tempo atua na área, tipos de atendimento que já fez e seus pontos fortes.">${esc(d.experience)}</textarea></div>`;
+ if(fl&&regStep===3)body=`<div class="form-grid three"><div class="field"><label>Função principal *</label><input name="roleTitle" required placeholder="Ex.: Garçom" value="${esc(d.roleTitle)}"></div><div class="field"><label>Diária base (R$) *</label><input name="daily" type="number" inputmode="numeric" min="1" required placeholder="180" value="${esc(d.daily)}"></div><div class="field"><label>Disponibilidade</label><select name="availability">${options(AVAILABILITY,d.availability)}</select></div></div>
+  <div class="field spaced"><label>Áreas de atuação * <span class="label-note">(selecione pelo menos uma)</span></label>${chips(CATEGORIES.map(c=>c.name),d.areas,'toggle-area','id="areasGroup"')}</div>`;
+ if(!fl&&regStep===1)body=`<div class="form-grid"><div class="field"><label>Nome do responsável *</label><input name="name" autocomplete="name" required placeholder="Ex.: Mariana Oliveira" value="${esc(d.name)}"></div><div class="field"><label>E-mail comercial *</label><input name="email" type="email" autocomplete="email" required placeholder="contato@estabelecimento.com.br" value="${esc(d.email)}"></div><div class="field"><label>Telefone / WhatsApp *</label><input name="phone" type="tel" autocomplete="tel" required placeholder="(11) 98888-8888" value="${esc(d.phone)}"></div><div class="field"></div><div class="field"><label>Senha *</label><input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo de 6 caracteres" value="${esc(d.password)}"></div><div class="field"><label>Confirmar senha *</label><input name="password2" type="password" autocomplete="new-password" required minlength="6" placeholder="Repita a senha" value="${esc(d.password2)}"></div></div>`;
+ if(!fl&&regStep===2)body=`<div class="form-grid"><div class="field full"><label>Nome do estabelecimento *</label><input name="business" autocomplete="organization" required placeholder="Ex.: Vinícola & Restaurante Bella Vista" value="${esc(d.business)}"></div><div class="field"><label>Segmento *</label><select name="segment">${options(SEGMENTS,d.segment)}</select></div><div class="field"><label>Cidade *</label><select name="city">${options(CITIES,d.city)}</select></div></div>`;
+ if(regStep===total)body=`${reviewList()}<div class="notice"><strong>${ico('shield','i-sm')}Privacidade e proteção de dados (LGPD)</strong><p>${fl?'Seus dados profissionais serão exibidos apenas para estabelecimentos cadastrados na plataforma e podem ser editados ou excluídos a qualquer momento, conforme a Lei nº 13.709/2018.':'Os dados do estabelecimento serão usados apenas para identificar suas vagas e para a comunicação com os freelancers, conforme a Lei nº 13.709/2018.'}</p><label class="check-row"><input type="checkbox" name="consent" ${d.consent?'checked':''}> Li e autorizo o uso dos meus dados para esta finalidade *</label></div>`;
+ return `<div class="container narrow">${pageHead('Criar conta',fl?'Cadastro de freelancer':'Cadastro de estabelecimento',fl?'Crie seu perfil para trabalhar em restaurantes, hotéis, pousadas, vinícolas e eventos da região.':'Conecte seu negócio aos freelancers disponíveis em São Roque e região.')}
+ <div class="card wizard"><div class="wizard-head"><button class="wizard-back" data-action="register-back" aria-label="${regStep===1?'Cancelar cadastro':'Voltar para a etapa anterior'}">${ico('arrowLeft')}</button>
+  <ol class="wizard-steps" aria-label="Etapas do cadastro">${steps.map((s,i)=>`<li class="${i+1<regStep?'done':i+1===regStep?'current':''}" ${i+1===regStep?'aria-current="step"':''}><span class="step-dot">${i+1<regStep?ico('check','i-sm'):i+1}</span><span class="step-name">${s}</span></li>`).join('')}</ol></div>
+ <div class="wizard-body"><form id="registerForm" novalidate><h2 class="step-title">Etapa ${regStep} de ${total}: ${steps[regStep-1]}</h2>${body}<p class="required-note">Campos com * são obrigatórios.</p>
+  <div class="wizard-actions"><button type="button" class="btn btn-light" data-action="${regStep===1?'cancel-register':'register-prev'}">${regStep===1?'Cancelar':`${ico('arrowLeft')}<span>Anterior</span>`}</button><div class="actions-right">${fl&&regStep>1?`<button type="button" class="btn btn-soft" data-action="preview-register">${ico('eye')}<span>Pré-visualizar perfil</span></button>`:''}<button type="submit" class="btn ${regStep===total?'btn-green':'btn-primary'}">${regStep===total?`${ico('check')}<span>Finalizar cadastro</span>`:`<span>Continuar</span>${ico('arrowRight')}`}</button></div></div>
+ </form></div></div></div>`;
+}
+function draftProfile(){
+ const d=regData;const extra=String(d.otherSkills||'').split(',').map(x=>x.trim()).filter(Boolean);
+ return {id:'preview',name:d.name||'Seu nome',short:d.name||'Seu nome',available:true,role:d.roleTitle||d.workrole||'Sua função principal',city:d.city||'São Roque',price:Number(d.daily)||0,response:'',jobsDone:0,availability:d.availability||AVAILABILITY[0],work:d.workplace||'',bio:d.experience||'Sua descrição profissional aparecerá aqui.',skills:[...(d.skills||[]),...extra],areas:d.areas||[],history:d.workplace?[[d.workplace,d.workrole||'',d.period||'']]:[],reviews:[]};
+}
+
+/* ---------- Modais ---------- */
+function openModal(content,size=''){
+ if(!$('#modalRoot').innerHTML)modalReturnFocus=document.activeElement;
+ $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-action="backdrop-close"><div class="modal ${size}" role="dialog" aria-modal="true" aria-labelledby="modalTitle">${content}</div></div>`;
+ const modal=$('#modalRoot .modal');const h=modal.querySelector('h2');if(h)h.id='modalTitle';
+ linkLabels(modal,'modal');
+ ['.topbar','#app','#footer','.skip-link'].forEach(s=>{const el=$(s);if(el)el.setAttribute('inert','')});
+ const first=modal.querySelector('input:not([type=hidden]),select,textarea')||modal.querySelector('.modal-actions .btn,button:not(.close)')||modal.querySelector('button');
+ if(first)first.focus();
+}
+function closeModal(){
+ if(!$('#modalRoot').innerHTML)return;
+ $('#modalRoot').innerHTML='';
+ ['.topbar','#app','#footer','.skip-link'].forEach(s=>{const el=$(s);if(el)el.removeAttribute('inert')});
+ if(modalReturnFocus&&modalReturnFocus.isConnected)modalReturnFocus.focus();
+ modalReturnFocus=null;
+}
+const modalHead=(title,sub)=>`<div class="modal-head"><div><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div><button class="close" data-action="close-modal" aria-label="Fechar">${ico('x')}</button></div>`;
+function loginModal(hint){
+ openModal(`${modalHead('Entrar na Rede Freela',esc(hint||'Acesse sua conta para acompanhar vagas, propostas e mensagens.'))}
+ <form id="loginForm" novalidate><div class="field"><label>E-mail</label><input name="email" type="email" autocomplete="email" required placeholder="voce@email.com"></div><div class="field spaced"><label>Senha</label><input name="password" type="password" autocomplete="current-password" required placeholder="Sua senha"></div><button class="btn btn-primary btn-block spaced">Entrar</button></form>
+ <div class="divider"></div><p class="modal-label">Acesso rápido para demonstração</p>
+ <div class="role-choice"><button class="role-option" data-action="demo-login" data-role="freelancer"><span class="ro-title">${ico('user')}Freelancer</span><span>Lucas Mendes</span><span class="ro-meta">lucas@redefreela.demo</span></button><button class="role-option" data-action="demo-login" data-role="contractor"><span class="ro-title">${ico('building')}Contratante</span><span>Mariana Oliveira</span><span class="ro-meta">mariana@redefreela.demo</span></button></div>
+ <p class="auth-note">${ico('info','i-sm')}<span>Senha das contas de demonstração: <strong>${DEMO_PASSWORD}</strong>. Os dados ficam apenas neste navegador; não use senhas reais.</span></p>
+ <p class="modal-foot">Ainda não tem conta? <button class="link-btn" data-action="modal-register">Criar conta</button></p>`);
+}
+function chooseRegister(){
+ openModal(`${modalHead('Como você quer participar?','Escolha o tipo de conta para começar o cadastro.')}
+ <div class="role-choice"><button class="role-option" data-action="register-role" data-role="freelancer"><span class="icon-tile">${ico('user')}</span><span class="ro-title">Sou freelancer</span><span>Quero oferecer meu trabalho e encontrar diárias na região.</span></button><button class="role-option" data-action="register-role" data-role="contractor"><span class="icon-tile">${ico('building')}</span><span class="ro-title">Sou estabelecimento</span><span>Quero encontrar freelancers para o meu negócio.</span></button></div>`);
+}
+function proposalModal(jobId){
+ const j=jobById(jobId);if(!j)return;
+ openModal(`${modalHead('Enviar proposta',`${esc(j.title)} · ${esc(j.establishment)}`)}
+ <ul class="meta modal-meta"><li>${ico('calendar')}${esc(j.schedule)}</li><li>${ico('pin')}${esc(j.city)}</li></ul>
+ <form id="proposalForm" novalidate><input type="hidden" name="jobId" value="${j.id}"><div class="field"><label>Valor da diária (R$) *</label><input name="price" type="number" inputmode="numeric" min="1" required value="${j.min}"><span class="helper">Faixa oferecida: ${brl(j.min)} – ${brl(j.max)}</span></div><div class="field spaced"><label>Mensagem ao contratante *</label><textarea name="message" required maxlength="400">Olá! Tenho experiência na função e disponibilidade para ${esc((j.schedule||'a data combinada').toLowerCase())}. Gostaria de participar desta vaga.</textarea></div>
+ <div class="modal-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">${ico('send')}<span>Enviar proposta</span></button></div></form>`);
+}
+function inviteModal(profileId){
+ const p=profileById(profileId);if(!p)return;const jobs=myJobs();
+ if(!jobs.length){openModal(`${modalHead('Convidar '+esc(firstName(p.name)),'Para convidar um freelancer, publique uma vaga primeiro.')}<div class="modal-actions"><button class="btn btn-light" data-action="close-modal">Agora não</button><button class="btn btn-primary" data-action="modal-publish">${ico('plus')}<span>Publicar vaga</span></button></div>`);return}
+ const j=jobs.find(x=>p.areas.includes(x.area))||jobs[0];
+ openModal(`${modalHead('Convidar '+esc(firstName(p.name)),'O convite chega como mensagem e o freelancer pode responder por lá.')}
+ <form id="inviteForm" novalidate><input type="hidden" name="profileId" value="${esc(p.id)}"><div class="field"><label>Vaga *</label><select name="jobId">${jobs.map(x=>`<option value="${x.id}" ${x.id===j.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div><div class="field spaced"><label>Mensagem *</label><textarea name="message" required maxlength="400">${esc(inviteText(p,j))}</textarea></div>
+ <div class="modal-actions"><button type="button" class="btn btn-light" data-action="close-modal">Cancelar</button><button type="submit" class="btn btn-primary">${ico('send')}<span>Enviar convite</span></button></div></form>`);
+}
+function inviteText(p,j){return `Olá, ${firstName(p.name)}! Gostaria de convidar você para a vaga "${j.title}" (${j.schedule}), com diária de ${brl(j.min)} a ${brl(j.max)}. Tem disponibilidade?`}
+function confirmReset(){
+ openModal(`${modalHead('Restaurar dados demonstrativos?','As contas, vagas, propostas e mensagens criadas neste navegador serão apagadas e os dados de exemplo voltarão ao estado original.')}<div class="modal-actions"><button class="btn btn-light" data-action="close-modal">Cancelar</button><button class="btn btn-primary" data-action="confirm-reset">${ico('check')}<span>Restaurar</span></button></div>`);
+}
+
+/* ---------- Navegação e ações ---------- */
+function closeMenu(){$('#navLinks').classList.remove('open');$('#mobileMenu').setAttribute('aria-expanded','false');$('#mobileMenu').setAttribute('aria-label','Abrir menu')}
+function routeTo(r){
+ const role=userRole();
+ if(!ALLOWED[role].includes(r)){
+  if(role==='visitor'){pendingRoute=r;loginModal(r==='jobs'?'Entre como freelancer para ver as vagas e enviar propostas.':'Entre como contratante para buscar freelancers e publicar vagas.')}
+  else toast(r==='jobs'?'As vagas ficam na área do freelancer. Saia e entre com uma conta de freelancer.':'Esta área é exclusiva para contratantes. Saia e entre com uma conta de estabelecimento.');
+  closeMenu();return;
+ }
+ if(r==='profile'&&role==='contractor'&&!viewProfileId)r='search';
+ route=r;closeMenu();render();
+}
+function afterLogin(){
+ const role=userRole();activeChat=null;jobsTab='open';manageTab='published';jobsArea=null;
+ route=pendingRoute&&ALLOWED[role].includes(pendingRoute)?pendingRoute:(role==='freelancer'?'jobs':'manage');
+ if(route==='profile'&&role==='contractor')route='search';
+ pendingRoute=null;save();
+}
+function login(email,password){
+ const acc=state.accounts.find(a=>a.email.toLowerCase()===String(email).trim().toLowerCase()&&a.password===password);
+ if(!acc){markError('#loginForm [name=email]','E-mail ou senha incorretos.');return}
+ state.user={...acc};closeModal();afterLogin();render();toast(`Bem-vindo(a), ${firstName(acc.name)}!`);
+}
+function startRegister(role){regRole=role;regStep=1;regData={skills:[],areas:[],city:'São Roque',availability:AVAILABILITY[0],segment:SEGMENTS[0]};closeModal();route='register';render()}
+function captureForm(form){const d=new FormData(form);for(const [k,v] of d.entries())regData[k]=typeof v==='string'?v.trim():v;const c=form.querySelector('[name=consent]');if(c)regData.consent=c.checked}
+function finishRegister(){
+ const d=regData;
+ const account={name:d.name,email:d.email,password:d.password,role:regRole,phone:d.phone,city:d.city,createdAt:new Date().toISOString()};
+ if(regRole==='freelancer'){
+  const extra=String(d.otherSkills||'').split(',').map(x=>x.trim()).filter(Boolean);
+  const p={id:'f-'+Date.now(),name:d.name,short:d.name,available:true,role:d.roleTitle,city:d.city,price:Number(d.daily)||0,response:'',jobsDone:0,availability:d.availability,work:d.workplace,bio:d.experience,skills:[...(d.skills||[]),...extra],areas:d.areas||[],history:[[d.workplace,d.workrole,d.period]],reviews:[]};
+  state.profiles.push(p);account.profileId=p.id;
+ }else{account.business=d.business;account.segment=d.segment}
+ state.accounts.push(account);state.user={...account};
+ afterLogin();
+ regData={};render();toast('Cadastro concluído! Bem-vindo(a) à Rede Freela.');
+}
+function resetAll(){
+ state=freshState();save();route='home';pendingRoute=null;activeChat=null;viewProfileId=null;jobsTab='open';manageTab='published';jobsArea=null;
+ filters={keyword:'',city:'Todas as cidades',area:'Todas as funções',available:false};closeModal();render();toast('Dados demonstrativos restaurados.');
+}
+function announceResults(){const n=filteredPeople().length;announce(`${n} ${plural(n,'freelancer encontrado','freelancers encontrados')}`)}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-route],[data-action]');if(!t)return;
+ if(t.tagName==='A')e.preventDefault();
+ if(t.dataset.route){routeTo(t.dataset.route);return}
+ const a=t.dataset.action;
+ switch(a){
+  case 'login':pendingRoute=null;loginModal();break;
+  case 'choose-register':chooseRegister();break;
+  case 'modal-register':chooseRegister();break;
+  case 'register-role':startRegister(t.dataset.role);break;
+  case 'close-modal':closeModal();break;
+  case 'backdrop-close':if(e.target===t)closeModal();break;
+  case 'toggle-theme':{const next=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=next;try{localStorage.setItem('redeFreelaTheme',next)}catch(err){}renderHeader();$('[data-action="toggle-theme"]').focus();break}
+  case 'logout':state.user=null;save();route='home';pendingRoute=null;activeChat=null;viewProfileId=null;render();toast('Você saiu da sua conta.');break;
+  case 'reset':confirmReset();break;
+  case 'confirm-reset':resetAll();break;
+  case 'demo-login':{const acc=accountByEmail(t.dataset.role==='freelancer'?'lucas@redefreela.demo':'mariana@redefreela.demo');state.user={...acc};closeModal();afterLogin();render();toast(`Demonstração iniciada como ${t.dataset.role==='freelancer'?'freelancer':'contratante'}.`);break}
+  case 'category':{const c=t.dataset.category;if(userRole()==='freelancer'){jobsArea=c;jobsTab='open';routeTo('jobs')}else{filters.area=c;routeTo('search')}break}
+  case 'clear-filters':filters={keyword:'',city:'Todas as cidades',area:'Todas as funções',available:false};render();announceResults();$('#filterKeyword')&&$('#filterKeyword').focus();break;
+  case 'clear-job-area':jobsArea=null;render();break;
+  case 'open-profile':if(!t.dataset.id)break;viewProfileId=t.dataset.id;profileTab='experience';routeTo('profile');break;
+  case 'profile-tab':profileTab=t.dataset.tab;render();break;
+  case 'jobs-tab':jobsTab=t.dataset.tab;render();break;
+  case 'manage-tab':manageTab=t.dataset.tab;render();break;
+  case 'go-sent':jobsTab='sent';routeTo('jobs');break;
+  case 'go-received':manageTab='received';if(route==='manage')render();else routeTo('manage');break;
+  case 'send-proposal':proposalModal(t.dataset.job);break;
+  case 'invite':inviteModal(t.dataset.id);break;
+  case 'modal-publish':closeModal();routeTo('publish');break;
+  case 'open-chat':{const c=openConversation(t.dataset.chat);if(c){closeModal();routeTo('messages')}break}
+  case 'select-chat':activeChat=t.dataset.chat;render();break;
+  case 'proposal-status':{const p=state.proposals.find(x=>x.id===Number(t.dataset.id));if(p){p.status=t.dataset.status;save();render();toast(p.status==='Aceita'?'Proposta aceita. Combine os detalhes pelas mensagens.':'Proposta recusada.')}break}
+  case 'preview-job':{const f=$('#jobForm');if(!f)break;const d=Object.fromEntries(new FormData(f));const j={id:0,title:d.title||'Título da vaga',area:d.area,type:d.type,desc:d.desc||'Descrição das atividades e benefícios.',establishment:d.establishment||'Seu estabelecimento',city:d.city,min:Number(d.min)||0,max:Number(d.max)||0,schedule:d.schedule||'Dias e horários',date:today()};openModal(`${modalHead('Pré-visualização da vaga','É assim que os freelancers verão o anúncio.')}<div class="preview">${jobCard(j,'preview')}</div><div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">Voltar à edição</button></div>`,'modal-lg');break}
+  case 'preview-register':{const f=$('#registerForm');if(f)captureForm(f);openModal(`${modalHead('Pré-visualização do perfil','É assim que os contratantes verão você na busca.')}<div class="preview">${flCard(draftProfile(),true)}</div><div class="modal-actions"><button class="btn btn-primary" data-action="close-modal">Voltar ao cadastro</button></div>`,'modal-lg');break}
+  case 'register-back':case 'register-prev':{const f=$('#registerForm');if(f)captureForm(f);if(regStep>1){regStep--;render()}else{route='home';pendingRoute=null;render()}break}
+  case 'cancel-register':route='home';pendingRoute=null;regData={};render();break;
+  case 'toggle-skill':case 'toggle-area':{const key=a==='toggle-skill'?'skills':'areas';const v=t.dataset[a==='toggle-skill'?'skill':'area'];regData[key]=regData[key]||[];regData[key]=regData[key].includes(v)?regData[key].filter(x=>x!==v):[...regData[key],v];const on=regData[key].includes(v);t.classList.toggle('selected',on);t.setAttribute('aria-pressed',on);t.innerHTML=(on?ico('check','i-sm'):'')+esc(v);break}
+ }
+});
+
+document.addEventListener('submit',e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==='homeSearchForm'){filters.keyword=$('#homeSearch').value.trim();filters.city=$('#homeCity').value;routeTo('search');return}
+ if(f.id==='filterForm'){filters.keyword=$('#filterKeyword').value.trim();render();announceResults();return}
+ if(f.id==='loginForm'){const d=new FormData(f);if(!d.get('email')||!d.get('password')){markError(d.get('email')?'#loginForm [name=password]':'#loginForm [name=email]','Informe e-mail e senha.');return}login(d.get('email'),d.get('password'));return}
+ if(f.id==='registerForm'){
+  captureForm(f);f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  const invalid=[...f.querySelectorAll('[required]')].find(el=>!el.value.trim()||!el.checkValidity());
+  if(invalid){const lbl=invalid.id&&f.querySelector(`label[for="${invalid.id}"]`);const nome=(lbl?lbl.textContent:'Campo').replace(/\*.*$/,'').trim();markError('#'+CSS.escape(invalid.id),`${nome}: ${invalid.validity.typeMismatch?'informe um e-mail válido.':invalid.validity.tooShort?'use pelo menos 6 caracteres.':'campo obrigatório.'}`);return}
+  if(regStep===1){
+   if(regData.password!==regData.password2){markError('[name=password2]','As senhas não conferem.');return}
+   if(state.accounts.some(a=>a.email.toLowerCase()===regData.email.toLowerCase())){markError('[name=email]','Já existe uma conta com este e-mail. Use outro ou entre pela tela de login.');return}
+  }
+  if(regRole==='freelancer'&&regStep===2&&!(regData.skills||[]).length){markError('#qualifications .chip','Selecione pelo menos uma qualificação.');return}
+  if(regRole==='freelancer'&&regStep===3&&!(regData.areas||[]).length){markError('#areasGroup .chip','Selecione pelo menos uma área de atuação.');return}
+  if(regStep===REG_STEPS[regRole].length){if(!regData.consent){markError('[name=consent]','Para continuar, autorize o uso dos dados.');return}finishRegister()}
+  else{regStep++;render()}
+  return;
+ }
+ if(f.id==='jobForm'){
+  f.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  const invalid=[...f.querySelectorAll('[required]')].find(el=>!el.value.trim()||!el.checkValidity());
+  if(invalid){const lbl=f.querySelector(`label[for="${invalid.id}"]`);markError('#'+CSS.escape(invalid.id),`${(lbl?lbl.textContent:'Campo').replace(/\*.*$/,'').trim()}: campo obrigatório.`);return}
+  const d=new FormData(f);const min=Number(d.get('min')),max=Number(d.get('max'));
+  if(max<min){markError('[name=max]','A diária máxima deve ser igual ou maior que a mínima.');return}
+  state.jobs.unshift({id:Date.now(),ownerEmail:state.user.email,title:d.get('title').trim(),desc:d.get('desc').trim(),area:d.get('area'),type:d.get('type'),schedule:d.get('schedule').trim(),min,max,city:d.get('city'),establishment:d.get('establishment').trim(),date:today()});
+  save();manageTab='published';route='manage';render();toast('Vaga publicada.');return;
+ }
+ if(f.id==='proposalForm'){
+  const d=new FormData(f);const j=jobById(d.get('jobId'));const price=Number(d.get('price'));const msg=String(d.get('message')||'').trim();
+  if(!price||price<1){markError('#proposalForm [name=price]','Informe o valor da diária.');return}
+  if(!msg){markError('#proposalForm [name=message]','Escreva uma mensagem ao contratante.');return}
+  if(!j||proposalFor(j.id)){closeModal();return}
+  state.proposals.unshift({id:Date.now(),jobId:j.id,freelancerId:state.user.profileId,message:msg,price,status:'Enviada',date:today()});
+  save();closeModal();jobsTab='sent';route='jobs';render();toast('Proposta enviada ao contratante.');return;
+ }
+ if(f.id==='inviteForm'){
+  const d=new FormData(f);const msg=String(d.get('message')||'').trim();
+  if(!msg){markError('#inviteForm [name=message]','Escreva uma mensagem.');return}
+  const c=openConversation(d.get('profileId'));if(!c)return;
+  c.items.push({from:'contractor',text:msg,time:nowTime()});c.unread.freelancer=true;save();closeModal();route='messages';render();toast('Convite enviado.');return;
+ }
+ if(f.id==='chatForm'){
+  const msg=String(new FormData(f).get('message')||'').trim();if(!msg)return;
+  const c=myConvs().find(x=>x.id===activeChat);if(!c)return;const role=userRole();
+  c.unread=c.unread||{};c.unread[role==='freelancer'?'contractor':'freelancer']=true;
+  c.items.push({from:role,text:msg,time:nowTime()});save();render();$('#chatForm [name=message]').focus();
+ }
+});
+
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.hasAttribute&&el.hasAttribute('aria-invalid'))el.removeAttribute('aria-invalid');
+ if(el.closest&&el.closest('#jobForm')){if(el.name==='title')$('#titleCount').textContent=el.value.length+'/60 caracteres';if(el.name==='desc')$('#descCount').textContent=el.value.length+'/400 caracteres'}
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.type==='checkbox'&&el.hasAttribute('aria-invalid'))el.removeAttribute('aria-invalid');
+ if(el.name==='filterCity'){filters.city=el.value;render();announceResults()}
+ if(el.id==='filterArea'){filters.area=el.value;render();announceResults()}
+ if(el.id==='filterAvailable'){filters.available=el.checked;render();announceResults()}
+ if(el.name==='jobId'&&el.closest('#inviteForm')){const p=profileById($('#inviteForm [name=profileId]').value);const j=jobById(el.value);if(p&&j)$('#inviteForm [name=message]').value=inviteText(p,j)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#modalRoot').innerHTML)closeModal();else if($('#navLinks').classList.contains('open')){closeMenu();$('#mobileMenu').focus()}}
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&e.target.getAttribute('role')==='tab'){const tabs=[...e.target.parentElement.querySelectorAll('[role=tab]')];const i=tabs.indexOf(e.target);const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];const k=focusKey(next);next.click();const el=k&&$(k);if(el)el.focus()}
+ if(e.key==='Tab'&&$('#modalRoot').innerHTML){const f=[...$$('#modalRoot .modal button, #modalRoot .modal input:not([type=hidden]), #modalRoot .modal select, #modalRoot .modal textarea, #modalRoot .modal a[href]')].filter(x=>!x.disabled&&x.offsetParent);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+$('#mobileMenu').addEventListener('click',()=>{const open=$('#navLinks').classList.toggle('open');$('#mobileMenu').setAttribute('aria-expanded',open);$('#mobileMenu').setAttribute('aria-label',open?'Fechar menu':'Abrir menu')});
+render();
+</script>
+</body>
+</html>
